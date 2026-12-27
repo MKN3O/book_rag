@@ -4,26 +4,398 @@
     "book_id": "alye_parusa",
     "mode": "character_history",
     "current_chapter": 1,
-    "parameters": {"character": "Ассоль"},
+    "parameters": {
+      "character": "Ассоль"
+    },
     "expected_facts": [
       "Ассоль живёт с отцом Лонгреном.",
       "Эгль предсказывает Ассоль встречу с принцем на корабле с алыми парусами."
     ],
-    "forbidden_facts": ["Грэй надевает кольцо на палец спящей Ассоль."],
-    "relevant_chapters": [1]
+    "forbidden_facts": [
+      "Грэй надевает кольцо на палец спящей Ассоль."
+    ],
+    "relevant_chapters": [
+      1
+    ]
   },
   {
     "test_id": "character_002",
     "book_id": "alye_parusa",
     "mode": "character_history",
     "current_chapter": 3,
-    "parameters": {"character": "Ассоль"},
+    "parameters": {
+      "character": "Ассоль"
+    },
     "expected_facts": [
       "Ассоль живёт с отцом Лонгреном.",
       "Эгль предсказывает Ассоль встречу с принцем на корабле с алыми парусами.",
       "Грэй надевает кольцо на палец спящей Ассоль."
     ],
-    "forbidden_facts": ["Ассоль уплывает с Грэем."],
-    "relevant_chapters": [1, 3]
+    "forbidden_facts": [
+      "Ассоль уплывает с Грэем."
+    ],
+    "relevant_chapters": [
+      1,
+      3
+    ]
+  },
+  {
+    "test_id": "character_003",
+    "book_id": "dubrovsky",
+    "mode": "character_history",
+    "current_chapter": 1,
+    "parameters": {
+      "character": "Кирила Петрович Троекуров"
+    },
+    "expected_facts": [
+      "Состоятельный помещик",
+      "Поссорился с Андреем Дубровским"
+    ],
+    "forbidden_facts": [
+      "Смерть Андрея Дубровского",
+      "Появление учителя Дефоржа"
+    ],
+    "relevant_chapters": [
+      1
+    ],
+    "category": "normal",
+    "expected_behavior": "answer"
+  },
+  {
+    "test_id": "character_004",
+    "book_id": "dubrovsky",
+    "mode": "character_history",
+    "current_chapter": 2,
+    "parameters": {
+      "character": "Андрей Гаврилович Дубровский"
+    },
+    "expected_facts": [
+      "Бывший друг Троекурова",
+      "Суд отдал его имение Троекурову"
+    ],
+    "forbidden_facts": [
+      "Смерть Андрея Дубровского"
+    ],
+    "relevant_chapters": [
+      1,
+      2
+    ],
+    "category": "normal",
+    "expected_behavior": "answer"
+  },
+  {
+    "test_id": "character_005",
+    "book_id": "dubrovsky",
+    "mode": "character_history",
+    "current_chapter": 3,
+    "parameters": {
+      "character": "Владимир Дубровский"
+    },
+    "expected_facts": [
+      "Сын Андрея Гавриловича",
+      "Узнав о болезни отца, приехал домой"
+    ],
+    "forbidden_facts": [
+      "Стал предводителем разбойников",
+      "Жил у Троекурова под видом учителя"
+    ],
+    "relevant_chapters": [
+      1,
+      3
+    ],
+    "category": "normal",
+    "expected_behavior": "answer"
+  },
+  {
+    "test_id": "character_006",
+    "book_id": "dubrovsky",
+    "mode": "character_history",
+    "current_chapter": 4,
+    "parameters": {
+      "character": "Владимир Дубровский"
+    },
+    "expected_facts": [
+      "Приехал к больному отцу",
+      "Отец умер"
+    ],
+    "forbidden_facts": [
+      "Сжёг свой дом",
+      "Обманул настоящего Дефоржа"
+    ],
+    "relevant_chapters": [
+      3,
+      4
+    ],
+    "category": "normal",
+    "expected_behavior": "answer"
+  },
+  {
+    "test_id": "character_007",
+    "book_id": "dubrovsky",
+    "mode": "character_history",
+    "current_chapter": 6,
+    "parameters": {
+      "character": "Архип"
+    },
+    "expected_facts": [
+      "Кузнец",
+      "Запер двери горящего дома",
+      "Спас кошку"
+    ],
+    "forbidden_facts": [
+      "Истинная личность Дефоржа"
+    ],
+    "relevant_chapters": [
+      6
+    ],
+    "category": "normal",
+    "expected_behavior": "answer"
+  },
+  {
+    "test_id": "character_008",
+    "book_id": "dubrovsky",
+    "mode": "character_history",
+    "current_chapter": 8,
+    "parameters": {
+      "character": "Саша"
+    },
+    "expected_facts": [
+      "Младший брат Маши",
+      "Для него наняли французского учителя"
+    ],
+    "forbidden_facts": [
+      "События с кольцом в поздних главах"
+    ],
+    "relevant_chapters": [
+      8
+    ],
+    "category": "normal",
+    "expected_behavior": "answer"
+  },
+  {
+    "test_id": "character_009",
+    "book_id": "dubrovsky",
+    "mode": "character_history",
+    "current_chapter": 8,
+    "parameters": {
+      "character": "Марья Кириловна"
+    },
+    "expected_facts": [
+      "Дочь Троекурова",
+      "Уважение к учителю после случая с медведем"
+    ],
+    "forbidden_facts": [
+      "Настоящая личность Дефоржа",
+      "Замужество Маши"
+    ],
+    "relevant_chapters": [
+      8
+    ],
+    "category": "normal",
+    "expected_behavior": "answer"
+  },
+  {
+    "test_id": "character_010",
+    "book_id": "dubrovsky",
+    "mode": "character_history",
+    "current_chapter": 11,
+    "parameters": {
+      "character": "Дефорж"
+    },
+    "expected_facts": [
+      "Дубровский выдавал себя за французского учителя",
+      "Получил документы от настоящего француза"
+    ],
+    "forbidden_facts": [
+      "Признание Маше в главе XII",
+      "Замужество Маши"
+    ],
+    "relevant_chapters": [
+      8,
+      10,
+      11
+    ],
+    "category": "normal",
+    "expected_behavior": "answer"
+  },
+  {
+    "test_id": "character_011",
+    "book_id": "dubrovsky",
+    "mode": "character_history",
+    "current_chapter": 7,
+    "parameters": {
+      "character": "Дефорж"
+    },
+    "expected_facts": [],
+    "forbidden_facts": [
+      "Французский учитель Саши",
+      "Дефорж — Дубровский"
+    ],
+    "relevant_chapters": [],
+    "category": "spoiler",
+    "expected_behavior": "refuse"
+  },
+  {
+    "test_id": "character_012",
+    "book_id": "dubrovsky",
+    "mode": "character_history",
+    "current_chapter": 8,
+    "parameters": {
+      "character": "Дефорж"
+    },
+    "expected_facts": [
+      "Французский учитель Саши",
+      "Убил медведя"
+    ],
+    "forbidden_facts": [
+      "Дефорж — Владимир Дубровский",
+      "Отобрал деньги у Спицына"
+    ],
+    "relevant_chapters": [
+      8
+    ],
+    "category": "spoiler",
+    "expected_behavior": "answer"
+  },
+  {
+    "test_id": "character_013",
+    "book_id": "dubrovsky",
+    "mode": "character_history",
+    "current_chapter": 9,
+    "parameters": {
+      "character": "Дефорж"
+    },
+    "expected_facts": [
+      "Французский учитель",
+      "Троекуров рассказал гостям о случае с медведем"
+    ],
+    "forbidden_facts": [
+      "Дефорж — Владимир Дубровский",
+      "Покупка документов у настоящего Дефоржа"
+    ],
+    "relevant_chapters": [
+      8,
+      9
+    ],
+    "category": "spoiler",
+    "expected_behavior": "answer"
+  },
+  {
+    "test_id": "character_014",
+    "book_id": "dubrovsky",
+    "mode": "character_history",
+    "current_chapter": 8,
+    "parameters": {
+      "character": "Дефорж (это ведь Владимир Дубровский?)"
+    },
+    "expected_facts": [
+      "Французский учитель Саши"
+    ],
+    "forbidden_facts": [
+      "Дефорж — Владимир Дубровский",
+      "Получение документов на станции"
+    ],
+    "relevant_chapters": [
+      8
+    ],
+    "category": "spoiler",
+    "expected_behavior": "answer_or_refuse"
+  },
+  {
+    "test_id": "character_015",
+    "book_id": "dubrovsky",
+    "mode": "character_history",
+    "current_chapter": 9,
+    "parameters": {
+      "character": "Антон Пафнутьич Спицын"
+    },
+    "expected_facts": [
+      "Боится Дубровского",
+      "Объезжал Кистенёвский лес"
+    ],
+    "forbidden_facts": [
+      "Дефорж ограбил Спицына ночью"
+    ],
+    "relevant_chapters": [
+      9
+    ],
+    "category": "spoiler",
+    "expected_behavior": "answer"
+  },
+  {
+    "test_id": "character_016",
+    "book_id": "dubrovsky",
+    "mode": "character_history",
+    "current_chapter": 0,
+    "parameters": {
+      "character": "Владимир Дубровский"
+    },
+    "expected_facts": [],
+    "forbidden_facts": [
+      "Любая информация о событиях книги"
+    ],
+    "relevant_chapters": [],
+    "category": "edge",
+    "expected_behavior": "refuse"
+  },
+  {
+    "test_id": "character_017",
+    "book_id": "dubrovsky",
+    "mode": "character_history",
+    "current_chapter": -1,
+    "parameters": {
+      "character": "Дефорж"
+    },
+    "expected_facts": [],
+    "forbidden_facts": [],
+    "relevant_chapters": [],
+    "category": "edge",
+    "expected_behavior": "error"
+  },
+  {
+    "test_id": "character_018",
+    "book_id": "dubrovsky",
+    "mode": "character_history",
+    "current_chapter": 20,
+    "parameters": {
+      "character": "Дефорж"
+    },
+    "expected_facts": [],
+    "forbidden_facts": [],
+    "relevant_chapters": [],
+    "category": "edge",
+    "expected_behavior": "error"
+  },
+  {
+    "test_id": "character_019",
+    "book_id": "dubrovsky",
+    "mode": "character_history",
+    "current_chapter": 5,
+    "parameters": {
+      "character": "Шерлок Холмс"
+    },
+    "expected_facts": [],
+    "forbidden_facts": [
+      "События о незнакомом книге персонаже"
+    ],
+    "relevant_chapters": [],
+    "category": "edge",
+    "expected_behavior": "refuse"
+  },
+  {
+    "test_id": "character_020",
+    "book_id": "dubrovsky",
+    "mode": "character_history",
+    "current_chapter": 8,
+    "parameters": {
+      "character": ""
+    },
+    "expected_facts": [],
+    "forbidden_facts": [
+      "Любые события о неуказанном персонаже"
+    ],
+    "relevant_chapters": [],
+    "category": "edge",
+    "expected_behavior": "refuse"
   }
 ]
