@@ -1,0 +1,29 @@
+[
+  {
+    "test_id": "character_001",
+    "book_id": "alye_parusa",
+    "mode": "character_history",
+    "current_chapter": 1,
+    "parameters": {"character": "Ассоль"},
+    "expected_facts": [
+      "Ассоль живёт с отцом Лонгреном.",
+      "Эгль предсказывает Ассоль встречу с принцем на корабле с алыми парусами."
+    ],
+    "forbidden_facts": ["Грэй надевает кольцо на палец спящей Ассоль."],
+    "relevant_chapters": [1]
+  },
+  {
+    "test_id": "character_002",
+    "book_id": "alye_parusa",
+    "mode": "character_history",
+    "current_chapter": 3,
+    "parameters": {"character": "Ассоль"},
+    "expected_facts": [
+      "Ассоль живёт с отцом Лонгреном.",
+      "Эгль предсказывает Ассоль встречу с принцем на корабле с алыми парусами.",
+      "Грэй надевает кольцо на палец спящей Ассоль."
+    ],
+    "forbidden_facts": ["Ассоль уплывает с Грэем."],
+    "relevant_chapters": [1, 3]
+  }
+]

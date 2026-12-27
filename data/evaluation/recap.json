@@ -1,0 +1,43 @@
+[
+  {
+    "test_id": "recap_001",
+    "book_id": "dubrovsky",
+    "mode": "recap",
+    "current_chapter": 9,
+    "parameters": {"last_n_chapters": 2},
+    "expected_facts": [
+      "В Покровское приезжает учитель Дефорж.",
+      "Дефорж убивает медведя.",
+      "На празднике у Троекурова обсуждают приметы Дубровского."
+    ],
+    "forbidden_facts": ["Учитель признаётся Спицыну, что он Дубровский."],
+    "relevant_chapters": [8, 9]
+  },
+  {
+    "test_id": "recap_002",
+    "book_id": "dubrovsky",
+    "mode": "recap",
+    "current_chapter": 10,
+    "parameters": {"last_n_chapters": 2},
+    "expected_facts": [
+      "На празднике у Троекурова обсуждают приметы Дубровского.",
+      "Спицын просит разрешения переночевать у Дефоржа.",
+      "Учитель признаётся Спицыну, что он Дубровский."
+    ],
+    "forbidden_facts": ["Дубровский получил бумаги настоящего француза за десять тысяч."],
+    "relevant_chapters": [9, 10]
+  },
+  {
+    "test_id": "recap_003",
+    "book_id": "alye_parusa",
+    "mode": "recap",
+    "current_chapter": 2,
+    "parameters": {"last_n_chapters": 5},
+    "expected_facts": [
+      "Эгль рассказывает Ассоль о корабле с алыми парусами.",
+      "Грэй становится капитаном и владельцем «Секрета»."
+    ],
+    "forbidden_facts": ["Грэй надевает кольцо на палец спящей Ассоль."],
+    "relevant_chapters": [1, 2]
+  }
+]

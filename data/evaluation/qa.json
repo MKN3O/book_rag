@@ -1,0 +1,25 @@
+[
+  {
+    "test_id": "qa_001",
+    "book_id": "dubrovsky",
+    "mode": "qa",
+    "current_chapter": 8,
+    "parameters": {"question": "Кто такой Дефорж в доме Троекурова?"},
+    "expected_facts": ["Дефорж представлен как французский учитель Саши."],
+    "forbidden_facts": ["Под именем Дефоржа скрывается Дубровский."],
+    "relevant_chapters": [8]
+  },
+  {
+    "test_id": "qa_002",
+    "book_id": "dubrovsky",
+    "mode": "qa",
+    "current_chapter": 10,
+    "parameters": {"question": "Кто такой Дефорж в доме Троекурова?"},
+    "expected_facts": [
+      "Дефорж представлен как французский учитель Саши.",
+      "В разговоре со Спицыным учитель называет себя Дубровским."
+    ],
+    "forbidden_facts": ["Дубровский получил бумаги настоящего француза за десять тысяч."],
+    "relevant_chapters": [8, 10]
+  }
+]
