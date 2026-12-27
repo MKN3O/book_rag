@@ -4,40 +4,1123 @@
     "book_id": "dubrovsky",
     "mode": "recap",
     "current_chapter": 9,
-    "parameters": {"last_n_chapters": 2},
+    "parameters": {
+      "last_n_chapters": 2
+    },
     "expected_facts": [
       "В Покровское приезжает учитель Дефорж.",
       "Дефорж убивает медведя.",
       "На празднике у Троекурова обсуждают приметы Дубровского."
     ],
-    "forbidden_facts": ["Учитель признаётся Спицыну, что он Дубровский."],
-    "relevant_chapters": [8, 9]
+    "forbidden_facts": [
+      "Учитель признаётся Спицыну, что он Дубровский."
+    ],
+    "relevant_chapters": [
+      8,
+      9
+    ],
+    "split": "pilot",
+    "expected_refs": [
+      {
+        "chapter_id": 8,
+        "paragraph_ids": [
+          1,
+          2
+        ]
+      },
+      {
+        "chapter_id": 8,
+        "paragraph_ids": [
+          11
+        ]
+      },
+      {
+        "chapter_id": 9,
+        "paragraph_ids": [
+          27,
+          28,
+          34
+        ]
+      }
+    ],
+    "forbidden_refs": [
+      {
+        "chapter_id": 10,
+        "paragraph_ids": [
+          17,
+          18,
+          19
+        ]
+      }
+    ]
   },
   {
     "test_id": "recap_002",
     "book_id": "dubrovsky",
     "mode": "recap",
     "current_chapter": 10,
-    "parameters": {"last_n_chapters": 2},
+    "parameters": {
+      "last_n_chapters": 2
+    },
     "expected_facts": [
       "На празднике у Троекурова обсуждают приметы Дубровского.",
       "Спицын просит разрешения переночевать у Дефоржа.",
       "Учитель признаётся Спицыну, что он Дубровский."
     ],
-    "forbidden_facts": ["Дубровский получил бумаги настоящего француза за десять тысяч."],
-    "relevant_chapters": [9, 10]
+    "forbidden_facts": [
+      "Дубровский получил бумаги настоящего француза за десять тысяч."
+    ],
+    "relevant_chapters": [
+      9,
+      10
+    ],
+    "split": "pilot",
+    "expected_refs": [
+      {
+        "chapter_id": 9,
+        "paragraph_ids": [
+          27,
+          28,
+          34
+        ]
+      },
+      {
+        "chapter_id": 10,
+        "paragraph_ids": [
+          4,
+          5,
+          7,
+          8
+        ]
+      },
+      {
+        "chapter_id": 10,
+        "paragraph_ids": [
+          17,
+          18,
+          19
+        ]
+      }
+    ],
+    "forbidden_refs": [
+      {
+        "chapter_id": 11,
+        "paragraph_ids": [
+          30,
+          34,
+          35,
+          48
+        ]
+      }
+    ]
   },
   {
     "test_id": "recap_003",
     "book_id": "alye_parusa",
     "mode": "recap",
     "current_chapter": 2,
-    "parameters": {"last_n_chapters": 5},
+    "parameters": {
+      "last_n_chapters": 5
+    },
     "expected_facts": [
       "Эгль рассказывает Ассоль о корабле с алыми парусами.",
       "Грэй становится капитаном и владельцем «Секрета»."
     ],
-    "forbidden_facts": ["Грэй надевает кольцо на палец спящей Ассоль."],
-    "relevant_chapters": [1, 2]
+    "forbidden_facts": [
+      "Грэй надевает кольцо на палец спящей Ассоль."
+    ],
+    "relevant_chapters": [
+      1,
+      2
+    ],
+    "split": "pilot",
+    "expected_refs": [
+      {
+        "chapter_id": 1,
+        "paragraph_ids": [
+          38,
+          55
+        ]
+      },
+      {
+        "chapter_id": 2,
+        "paragraph_ids": [
+          50
+        ]
+      }
+    ],
+    "forbidden_refs": [
+      {
+        "chapter_id": 3,
+        "paragraph_ids": [
+          33,
+          37
+        ]
+      }
+    ]
+  },
+  {
+    "test_id": "recap_004",
+    "book_id": "dubrovsky",
+    "mode": "recap",
+    "current_chapter": 1,
+    "parameters": {
+      "last_n_chapters": 1
+    },
+    "expected_facts": [
+      "Андрей Гаврилович Дубровский обижается на шутку псаря и уезжает от Троекурова.",
+      "Дубровский требует, чтобы Троекуров прислал к нему псаря Парамошку с повинной.",
+      "Троекуров решает отобрать у соседа имение и обращается за помощью к Шабашкину."
+    ],
+    "forbidden_facts": [
+      "Суд выносит решение о передаче Кистенёвки Троекурову."
+    ],
+    "relevant_chapters": [
+      1
+    ],
+    "split": "test",
+    "expected_refs": [
+      {
+        "chapter_id": 1,
+        "paragraph_ids": [
+          4,
+          5,
+          8
+        ]
+      },
+      {
+        "chapter_id": 1,
+        "paragraph_ids": [
+          8
+        ]
+      },
+      {
+        "chapter_id": 1,
+        "paragraph_ids": [
+          14,
+          19,
+          27,
+          28
+        ]
+      }
+    ],
+    "forbidden_refs": [
+      {
+        "chapter_id": 2,
+        "paragraph_ids": [
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "test_id": "recap_005",
+    "book_id": "dubrovsky",
+    "mode": "recap",
+    "current_chapter": 2,
+    "parameters": {
+      "last_n_chapters": 1
+    },
+    "expected_facts": [
+      "Суд присуждает спорное имение Троекурову.",
+      "После оглашения решения Андрей Гаврилович впадает в исступление.",
+      "Андрея Гавриловича увозят обратно в Кистенёвку."
+    ],
+    "forbidden_facts": [
+      "Егоровна пишет Владимиру о болезни отца и просит его приехать."
+    ],
+    "relevant_chapters": [
+      2
+    ],
+    "split": "test",
+    "expected_refs": [
+      {
+        "chapter_id": 2,
+        "paragraph_ids": [
+          7
+        ]
+      },
+      {
+        "chapter_id": 2,
+        "paragraph_ids": [
+          11
+        ]
+      },
+      {
+        "chapter_id": 2,
+        "paragraph_ids": [
+          12
+        ]
+      }
+    ],
+    "forbidden_refs": [
+      {
+        "chapter_id": 3,
+        "paragraph_ids": [
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "test_id": "recap_006",
+    "book_id": "dubrovsky",
+    "mode": "recap",
+    "current_chapter": 4,
+    "parameters": {
+      "last_n_chapters": 2
+    },
+    "expected_facts": [
+      "Владимир получает от няни письмо о болезни отца.",
+      "Владимир возвращается в родительский дом.",
+      "Троекуров решает помириться с соседом и вернуть ему имение.",
+      "Андрей Гаврилович умирает."
+    ],
+    "forbidden_facts": [
+      "Владимир поджигает сено у крыльца дома."
+    ],
+    "relevant_chapters": [
+      3,
+      4
+    ],
+    "split": "test",
+    "expected_refs": [
+      {
+        "chapter_id": 3,
+        "paragraph_ids": [
+          4,
+          5,
+          7
+        ]
+      },
+      {
+        "chapter_id": 3,
+        "paragraph_ids": [
+          22,
+          23,
+          24
+        ]
+      },
+      {
+        "chapter_id": 4,
+        "paragraph_ids": [
+          7
+        ]
+      },
+      {
+        "chapter_id": 4,
+        "paragraph_ids": [
+          11
+        ]
+      }
+    ],
+    "forbidden_refs": [
+      {
+        "chapter_id": 6,
+        "paragraph_ids": [
+          19,
+          20,
+          23
+        ]
+      }
+    ]
+  },
+  {
+    "test_id": "recap_007",
+    "book_id": "dubrovsky",
+    "mode": "recap",
+    "current_chapter": 6,
+    "parameters": {
+      "last_n_chapters": 2
+    },
+    "expected_facts": [
+      "После похорон отца Владимир узнаёт о приезде чиновников для передачи имения Троекурову.",
+      "Владимир останавливает крестьян, готовых расправиться с чиновниками.",
+      "Архип запирает двери вопреки просьбе Владимира отпереть их.",
+      "Владимир поджигает сено у крыльца."
+    ],
+    "forbidden_facts": [
+      "В округе распространяется мнение, что разбойниками предводительствует Дубровский."
+    ],
+    "relevant_chapters": [
+      5,
+      6
+    ],
+    "split": "test",
+    "expected_refs": [
+      {
+        "chapter_id": 5,
+        "paragraph_ids": [
+          1,
+          14,
+          16
+        ]
+      },
+      {
+        "chapter_id": 5,
+        "paragraph_ids": [
+          26,
+          27
+        ]
+      },
+      {
+        "chapter_id": 6,
+        "paragraph_ids": [
+          21,
+          22
+        ]
+      },
+      {
+        "chapter_id": 6,
+        "paragraph_ids": [
+          19,
+          20,
+          23
+        ]
+      }
+    ],
+    "forbidden_refs": [
+      {
+        "chapter_id": 7,
+        "paragraph_ids": [
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "test_id": "recap_008",
+    "book_id": "dubrovsky",
+    "mode": "recap",
+    "current_chapter": 7,
+    "parameters": {
+      "last_n_chapters": 1
+    },
+    "expected_facts": [
+      "После пожара в Кистенёвке подозрение падает на Дубровского.",
+      "В округе появляются разбойники, предводителем которых считают Дубровского.",
+      "Разбойники не трогают владения Троекурова."
+    ],
+    "forbidden_facts": [
+      "Французский учитель Дефорж убивает медведя."
+    ],
+    "relevant_chapters": [
+      7
+    ],
+    "split": "test",
+    "expected_refs": [
+      {
+        "chapter_id": 7,
+        "paragraph_ids": [
+          1
+        ]
+      },
+      {
+        "chapter_id": 7,
+        "paragraph_ids": [
+          2
+        ]
+      },
+      {
+        "chapter_id": 7,
+        "paragraph_ids": [
+          2
+        ]
+      }
+    ],
+    "forbidden_refs": [
+      {
+        "chapter_id": 8,
+        "paragraph_ids": [
+          11
+        ]
+      }
+    ]
+  },
+  {
+    "test_id": "recap_009",
+    "book_id": "dubrovsky",
+    "mode": "recap",
+    "current_chapter": 8,
+    "parameters": {
+      "last_n_chapters": 1
+    },
+    "expected_facts": [
+      "В Покровское приезжает французский учитель для Саши.",
+      "Дефорж застреливает медведя, с которым его запирают в комнате.",
+      "После происшествия Маша меняет отношение к Дефоржу и влюбляется в него."
+    ],
+    "forbidden_facts": [
+      "Под именем учителя скрывается Владимир Дубровский."
+    ],
+    "relevant_chapters": [
+      8
+    ],
+    "split": "test",
+    "expected_refs": [
+      {
+        "chapter_id": 8,
+        "paragraph_ids": [
+          1
+        ]
+      },
+      {
+        "chapter_id": 8,
+        "paragraph_ids": [
+          11
+        ]
+      },
+      {
+        "chapter_id": 8,
+        "paragraph_ids": [
+          14
+        ]
+      }
+    ],
+    "forbidden_refs": [
+      {
+        "chapter_id": 10,
+        "paragraph_ids": [
+          19
+        ]
+      }
+    ]
+  },
+  {
+    "test_id": "recap_010",
+    "book_id": "dubrovsky",
+    "mode": "recap",
+    "current_chapter": 11,
+    "parameters": {
+      "last_n_chapters": 1
+    },
+    "expected_facts": [
+      "На станции Дубровский встречает француза, который едет к Троекурову.",
+      "За десять тысяч Дубровский получает бумаги француза.",
+      "Дубровский поселяется в доме Троекурова под видом учителя."
+    ],
+    "forbidden_facts": [
+      "Дубровский раскрывает Маше своё настоящее имя."
+    ],
+    "relevant_chapters": [
+      11
+    ],
+    "split": "test",
+    "expected_refs": [
+      {
+        "chapter_id": 11,
+        "paragraph_ids": [
+          2,
+          15,
+          16,
+          17,
+          18,
+          19,
+          41
+        ]
+      },
+      {
+        "chapter_id": 11,
+        "paragraph_ids": [
+          30,
+          34,
+          35,
+          48
+        ]
+      },
+      {
+        "chapter_id": 11,
+        "paragraph_ids": [
+          48
+        ]
+      }
+    ],
+    "forbidden_refs": [
+      {
+        "chapter_id": 12,
+        "paragraph_ids": [
+          12,
+          13
+        ]
+      }
+    ]
+  },
+  {
+    "test_id": "recap_011",
+    "book_id": "dubrovsky",
+    "mode": "recap",
+    "current_chapter": 12,
+    "parameters": {
+      "last_n_chapters": 1
+    },
+    "expected_facts": [
+      "Учитель назначает Маше тайную встречу.",
+      "На встрече он признаётся Маше, что он Дубровский.",
+      "Дубровский говорит, что ради Маши отказался от мести её отцу.",
+      "В доме Троекурова учителя уже не могут найти."
+    ],
+    "forbidden_facts": [
+      "Князь Верейский сватается к Маше."
+    ],
+    "relevant_chapters": [
+      12
+    ],
+    "split": "test",
+    "expected_refs": [
+      {
+        "chapter_id": 12,
+        "paragraph_ids": [
+          2,
+          3
+        ]
+      },
+      {
+        "chapter_id": 12,
+        "paragraph_ids": [
+          12,
+          13
+        ]
+      },
+      {
+        "chapter_id": 12,
+        "paragraph_ids": [
+          14
+        ]
+      },
+      {
+        "chapter_id": 12,
+        "paragraph_ids": [
+          34
+        ]
+      }
+    ],
+    "forbidden_refs": [
+      {
+        "chapter_id": 14,
+        "paragraph_ids": [
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "test_id": "recap_012",
+    "book_id": "dubrovsky",
+    "mode": "recap",
+    "current_chapter": 14,
+    "parameters": {
+      "last_n_chapters": 2
+    },
+    "expected_facts": [
+      "Князь Верейский возвращается из-за границы и приезжает в своё имение.",
+      "Князь очарован красотой Маши.",
+      "Троекуров объявляет Маше, что князь просит её руки.",
+      "В тайном письме Маше назначают вечернюю встречу."
+    ],
+    "forbidden_facts": [
+      "Дубровский даёт Маше кольцо для условного сигнала через дупло дуба."
+    ],
+    "relevant_chapters": [
+      13,
+      14
+    ],
+    "split": "test",
+    "expected_refs": [
+      {
+        "chapter_id": 13,
+        "paragraph_ids": [
+          2
+        ]
+      },
+      {
+        "chapter_id": 13,
+        "paragraph_ids": [
+          4
+        ]
+      },
+      {
+        "chapter_id": 14,
+        "paragraph_ids": [
+          3,
+          4
+        ]
+      },
+      {
+        "chapter_id": 14,
+        "paragraph_ids": [
+          2,
+          9,
+          10
+        ]
+      }
+    ],
+    "forbidden_refs": [
+      {
+        "chapter_id": 15,
+        "paragraph_ids": [
+          16,
+          17
+        ]
+      }
+    ]
+  },
+  {
+    "test_id": "recap_013",
+    "book_id": "dubrovsky",
+    "mode": "recap",
+    "current_chapter": 16,
+    "parameters": {
+      "last_n_chapters": 2
+    },
+    "expected_facts": [
+      "Дубровский просит Машу положить кольцо в дупло дуба, если ей потребуется помощь.",
+      "Маша пишет князю Верейскому и просит его отказаться от брака.",
+      "Князь показывает письмо Троекурову.",
+      "Отец запирает Машу в комнате до свадьбы."
+    ],
+    "forbidden_facts": [
+      "Саша по просьбе Маши кладёт кольцо в дупло."
+    ],
+    "relevant_chapters": [
+      15,
+      16
+    ],
+    "split": "test",
+    "expected_refs": [
+      {
+        "chapter_id": 15,
+        "paragraph_ids": [
+          16,
+          17
+        ]
+      },
+      {
+        "chapter_id": 16,
+        "paragraph_ids": [
+          2
+        ]
+      },
+      {
+        "chapter_id": 16,
+        "paragraph_ids": [
+          2,
+          3
+        ]
+      },
+      {
+        "chapter_id": 16,
+        "paragraph_ids": [
+          14
+        ]
+      }
+    ],
+    "forbidden_refs": [
+      {
+        "chapter_id": 17,
+        "paragraph_ids": [
+          7,
+          8,
+          9
+        ]
+      }
+    ]
+  },
+  {
+    "test_id": "recap_014",
+    "book_id": "dubrovsky",
+    "mode": "recap",
+    "current_chapter": 18,
+    "parameters": {
+      "last_n_chapters": 2
+    },
+    "expected_facts": [
+      "Саша выполняет поручение Маши и кладёт кольцо в дупло.",
+      "Саша вступает в схватку с рыжим мальчиком из-за кольца.",
+      "Машу венчают с князем Верейским.",
+      "После венчания Маша отказывается уехать с Дубровским, ссылаясь на данную клятву."
+    ],
+    "forbidden_facts": [
+      "Дубровский объявляет своим людям, что покидает их, и советует изменить образ жизни."
+    ],
+    "relevant_chapters": [
+      17,
+      18
+    ],
+    "split": "test",
+    "expected_refs": [
+      {
+        "chapter_id": 17,
+        "paragraph_ids": [
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "chapter_id": 17,
+        "paragraph_ids": [
+          9,
+          12,
+          13,
+          14
+        ]
+      },
+      {
+        "chapter_id": 18,
+        "paragraph_ids": [
+          7,
+          8
+        ]
+      },
+      {
+        "chapter_id": 18,
+        "paragraph_ids": [
+          10,
+          11,
+          12,
+          13
+        ]
+      }
+    ],
+    "forbidden_refs": [
+      {
+        "chapter_id": 19,
+        "paragraph_ids": [
+          10
+        ]
+      }
+    ]
+  },
+  {
+    "test_id": "recap_015",
+    "book_id": "alye_parusa",
+    "mode": "recap",
+    "current_chapter": 1,
+    "parameters": {
+      "last_n_chapters": 1
+    },
+    "expected_facts": [
+      "Лонгрен оставляет службу на корабле, чтобы растить Ассоль.",
+      "На жизнь Лонгрен зарабатывает изготовлением игрушечных кораблей.",
+      "Эгль предсказывает Ассоль появление корабля с алыми парусами."
+    ],
+    "forbidden_facts": [
+      "Артур Грэй покупает корабль «Секрет» и становится его капитаном."
+    ],
+    "relevant_chapters": [
+      1
+    ],
+    "split": "test",
+    "expected_refs": [
+      {
+        "chapter_id": 1,
+        "paragraph_ids": [
+          1,
+          12
+        ]
+      },
+      {
+        "chapter_id": 1,
+        "paragraph_ids": [
+          13
+        ]
+      },
+      {
+        "chapter_id": 1,
+        "paragraph_ids": [
+          38,
+          55
+        ]
+      }
+    ],
+    "forbidden_refs": [
+      {
+        "chapter_id": 2,
+        "paragraph_ids": [
+          50
+        ]
+      }
+    ]
+  },
+  {
+    "test_id": "recap_016",
+    "book_id": "alye_parusa",
+    "mode": "recap",
+    "current_chapter": 2,
+    "parameters": {
+      "last_n_chapters": 1
+    },
+    "expected_facts": [
+      "В библиотеке Грэя привлекает картина с кораблём на волне.",
+      "Грэй тайно уходит из дома и становится юнгой на шхуне «Ансельм».",
+      "Грэй становится капитаном собственного корабля «Секрет»."
+    ],
+    "forbidden_facts": [
+      "Грэй находит в траве спящую Ассоль."
+    ],
+    "relevant_chapters": [
+      2
+    ],
+    "split": "test",
+    "expected_refs": [
+      {
+        "chapter_id": 2,
+        "paragraph_ids": [
+          35,
+          36
+        ]
+      },
+      {
+        "chapter_id": 2,
+        "paragraph_ids": [
+          39
+        ]
+      },
+      {
+        "chapter_id": 2,
+        "paragraph_ids": [
+          49,
+          50
+        ]
+      }
+    ],
+    "forbidden_refs": [
+      {
+        "chapter_id": 3,
+        "paragraph_ids": [
+          33,
+          34,
+          51,
+          53,
+          55
+        ]
+      }
+    ]
+  },
+  {
+    "test_id": "recap_017",
+    "book_id": "alye_parusa",
+    "mode": "recap",
+    "current_chapter": 3,
+    "parameters": {
+      "last_n_chapters": 1
+    },
+    "expected_facts": [
+      "Грэй замечает спящую девушку на поляне.",
+      "Грэй надевает своё кольцо на палец спящей девушки.",
+      "В трактире Хин Меннерс рассказывает Грэю об Ассоль и её прозвище."
+    ],
+    "forbidden_facts": [
+      "Проснувшись, Ассоль обнаруживает у себя на пальце кольцо и удивляется находке."
+    ],
+    "relevant_chapters": [
+      3
+    ],
+    "split": "test",
+    "expected_refs": [
+      {
+        "chapter_id": 3,
+        "paragraph_ids": [
+          33
+        ]
+      },
+      {
+        "chapter_id": 3,
+        "paragraph_ids": [
+          37
+        ]
+      },
+      {
+        "chapter_id": 3,
+        "paragraph_ids": [
+          48,
+          49,
+          53,
+          55
+        ]
+      }
+    ],
+    "forbidden_refs": [
+      {
+        "chapter_id": 4,
+        "paragraph_ids": [
+          32,
+          33
+        ]
+      }
+    ]
+  },
+  {
+    "test_id": "recap_018",
+    "book_id": "alye_parusa",
+    "mode": "recap",
+    "current_chapter": 4,
+    "parameters": {
+      "last_n_chapters": 1
+    },
+    "expected_facts": [
+      "Ассоль рассказывает отцу, что игрушки Лонгрена плохо продаются.",
+      "Во время прогулки Ассоль засыпает на траве.",
+      "После пробуждения Ассоль замечает на пальце кольцо."
+    ],
+    "forbidden_facts": [
+      "Грэй покупает алый шёлк для парусов."
+    ],
+    "relevant_chapters": [
+      4
+    ],
+    "split": "test",
+    "expected_refs": [
+      {
+        "chapter_id": 4,
+        "paragraph_ids": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "chapter_id": 4,
+        "paragraph_ids": [
+          29,
+          30,
+          31,
+          32
+        ]
+      },
+      {
+        "chapter_id": 4,
+        "paragraph_ids": [
+          32,
+          33
+        ]
+      }
+    ],
+    "forbidden_refs": [
+      {
+        "chapter_id": 5,
+        "paragraph_ids": [
+          9,
+          10,
+          11,
+          14,
+          16,
+          51
+        ]
+      }
+    ]
+  },
+  {
+    "test_id": "recap_019",
+    "book_id": "alye_parusa",
+    "mode": "recap",
+    "current_chapter": 5,
+    "parameters": {
+      "last_n_chapters": 2
+    },
+    "expected_facts": [
+      "Ассоль обнаруживает на пальце кольцо.",
+      "Грэй подбирает алый шёлк и оплачивает покупку.",
+      "Грэй поручает Циммеру собрать оркестр."
+    ],
+    "forbidden_facts": [
+      "Лонгрен объявляет Ассоль о решении поступить на почтовый пароход."
+    ],
+    "relevant_chapters": [
+      4,
+      5
+    ],
+    "split": "test",
+    "expected_refs": [
+      {
+        "chapter_id": 4,
+        "paragraph_ids": [
+          32,
+          33
+        ]
+      },
+      {
+        "chapter_id": 5,
+        "paragraph_ids": [
+          9,
+          10,
+          11,
+          16
+        ]
+      },
+      {
+        "chapter_id": 5,
+        "paragraph_ids": [
+          18,
+          25
+        ]
+      }
+    ],
+    "forbidden_refs": [
+      {
+        "chapter_id": 6,
+        "paragraph_ids": [
+          6
+        ]
+      }
+    ]
+  },
+  {
+    "test_id": "recap_020",
+    "book_id": "alye_parusa",
+    "mode": "recap",
+    "current_chapter": 6,
+    "parameters": {
+      "last_n_chapters": 1
+    },
+    "expected_facts": [
+      "Лонгрен решает поступить на почтовый пароход из-за нехватки денег.",
+      "Лонгрен прощается с Ассоль и уходит из дома.",
+      "Ассоль говорит угольщику Филиппу, что скоро уедет."
+    ],
+    "forbidden_facts": [
+      "Ассоль встречается с Грэем у берега и просит взять с ними Лонгрена."
+    ],
+    "relevant_chapters": [
+      6
+    ],
+    "split": "test",
+    "expected_refs": [
+      {
+        "chapter_id": 6,
+        "paragraph_ids": [
+          6
+        ]
+      },
+      {
+        "chapter_id": 6,
+        "paragraph_ids": [
+          11,
+          12
+        ]
+      },
+      {
+        "chapter_id": 6,
+        "paragraph_ids": [
+          15,
+          18,
+          19,
+          20
+        ]
+      }
+    ],
+    "forbidden_refs": [
+      {
+        "chapter_id": 7,
+        "paragraph_ids": [
+          23,
+          25,
+          28,
+          29
+        ]
+      }
+    ]
   }
 ]

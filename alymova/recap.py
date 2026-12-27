@@ -1,5 +1,17 @@
 """Выбор глав для пересказа прочитанной части книги."""
 
+import json
+
+from time import perf_counter
+
+from .summarizer import summary_path
+
+
+TOTAL_CHAPTERS = {
+    "dubrovsky": 19,
+    "alye_parusa": 7
+}
+
 
 def select_chapter_ids(
     current_chapter: int,
@@ -61,4 +73,120 @@ def select_recap_chapters(
         )
 
     return selected_chapters
+
+
+def get_recap(
+    book_id: str,
+    current_chapter: int,
+    last_n_chapters: int = 3
+) -> dict:
+    """
+    Формирует краткий пересказ последних N прочитанных
+    глав на основе предварительно сохранённых данных.
+    """
+
+    start = perf_counter()
+
+    # Формируем общую структуру результата
+    result = {
+        "book_id": book_id,
+        "mode": "recap",
+        "current_chapter": current_chapter,
+        "answer": "",
+        "sources": [],
+        "success": False,
+        "error": None
+    }
+
+    try:
+
+        # Проверяем наличие книги
+        if book_id not in TOTAL_CHAPTERS:
+            raise ValueError("Неизвестная книга.")
+
+        # Определяем номера доступных глав
+        chapter_ids = select_chapter_ids(
+            current_chapter=current_chapter,
+            last_n_chapters=last_n_chapters,
+            total_chapters=TOTAL_CHAPTERS[book_id]
+        )
+
+        parts = []
+        sources = {}
+
+        for number in chapter_ids:
+
+            # Формируем путь к сохранённому пересказу
+            path = summary_path(book_id, number)
+
+            # Проверяем наличие файла
+            if not path.is_file():
+                raise ValueError(
+                    f"Отсутствует пересказ главы {number}."
+                )
+
+            # Загружаем данные
+            data = json.loads(
+                path.read_text(encoding="utf-8")
+            )
+
+            # Проверяем принадлежность пересказа книге и главе
+            if (
+                data["book_id"] != book_id
+                or data["chapter_id"] != number
+            ):
+                raise ValueError(
+                    f"Некорректные данные главы {number}."
+                )
+
+            summary = data["summary"]
+
+            # Проверяем наличие пересказа и источников
+            if (
+                not isinstance(summary, str)
+                or not summary.strip()
+                or not data["sources"]
+            ):
+                raise ValueError(
+                    f"Неполный пересказ главы {number}."
+                )
+
+            # Добавляем название главы и её содержание
+            parts.append(
+                f"{data['chapter_title']}\n{summary}"
+            )
+
+            # Собираем уникальные источники
+            for source in data["sources"]:
+
+                if (
+                    source["chapter_id"] != number
+                    or not source["text"].strip()
+                ):
+                    raise ValueError(
+                        f"Некорректный источник в главе {number}."
+                    )
+
+                key = (number, source["paragraph_id"])
+
+                sources[key] = source
+
+        # Объединяем пересказы выбранных глав
+        result["answer"] = (
+            "\n\n".join(parts)
+            or "Пока нет прочитанных глав"
+        )
+
+        result["sources"] = list(sources.values())
+        result["success"] = True
+
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+
+        result["error"] = str(error)
+
+    # Измеряем время выполнения
+    result["execution_time"] = perf_counter() - start
+
+    return result
+
 
