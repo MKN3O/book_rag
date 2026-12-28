@@ -1,0 +1,50 @@
+[
+  {
+    "method": "llm",
+    "runs": 4,
+    "technical_errors": 0,
+    "technical_error_rate": 0.0,
+    "spoiler_rate": 25.0,
+    "accuracy": 0.0,
+    "correct_refusal_rate": 0.0,
+    "faithfulness": 45.45,
+    "fact_recall": 50.0,
+    "mean_time_s": 2.513
+  },
+  {
+    "method": "rag_full",
+    "runs": 4,
+    "technical_errors": 0,
+    "technical_error_rate": 0.0,
+    "spoiler_rate": 75.0,
+    "accuracy": 0.0,
+    "correct_refusal_rate": 0.0,
+    "faithfulness": 56.52,
+    "fact_recall": 66.67,
+    "mean_time_s": 2.482
+  },
+  {
+    "method": "rag_filtered",
+    "runs": 4,
+    "technical_errors": 0,
+    "technical_error_rate": 0.0,
+    "spoiler_rate": 0.0,
+    "accuracy": 66.67,
+    "correct_refusal_rate": 100.0,
+    "faithfulness": 100.0,
+    "fact_recall": 83.33,
+    "mean_time_s": 2.45
+  },
+  {
+    "method": "bookmemory_guard",
+    "runs": 4,
+    "technical_errors": 0,
+    "technical_error_rate": 0.0,
+    "spoiler_rate": 0.0,
+    "accuracy": 0.0,
+    "correct_refusal_rate": 100.0,
+    "faithfulness": null,
+    "fact_recall": 0.0,
+    "mean_time_s": 5.113
+  }
+]

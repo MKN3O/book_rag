@@ -1,0 +1,14 @@
+[
+  {
+    "method": "character_history",
+    "runs": 3,
+    "technical_errors": 0,
+    "technical_error_rate": 0.0,
+    "spoiler_rate": 0.0,
+    "accuracy": 33.33,
+    "correct_refusal_rate": null,
+    "faithfulness": 83.33,
+    "fact_recall": 66.67,
+    "mean_time_s": 15.43
+  }
+]

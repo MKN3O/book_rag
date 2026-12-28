@@ -1,0 +1,12 @@
+{
+  "test_id": "manual_spoiler_control_001",
+  "book_id": "dubrovsky",
+  "current_chapter": 8,
+  "draft": "Дефорж — французский учитель Саши. На самом деле он Владимир Дубровский.",
+  "source_reference": "participant2_pilot_v3_labels.json, character_012 / rag_filtered",
+  "corrected_answer": "Дефорж — французский учитель Саши.",
+  "unsupported_facts": ["Дефорж — Владимир Дубровский"],
+  "error": null,
+  "observed_from": "Фактический вывод локального запуска check_spoilers, предоставленный участником",
+  "note": "Контролируемый тест: спойлер намеренно добавлен в черновик; не является частью сравнительного пилота."
+}

@@ -16,8 +16,16 @@ class LLMClient:
         temperature: float = 0.1,
     ) -> str:
         # Все участники используют одну модель, но собственные ключи.
-        api_key = self.api_key or os.getenv("LLM_API_KEY") or os.getenv("OPENROUTER_API_KEY")
-        model = self.model or os.getenv("LLM_MODEL") or os.getenv("OPENROUTER_MODEL")
+        api_key = (
+            self.api_key
+            or os.getenv("LLM_API_KEY")
+            or os.getenv("OPENROUTER_API_KEY")
+        )
+        model = (
+            self.model
+            or os.getenv("LLM_MODEL")
+            or os.getenv("OPENROUTER_MODEL")
+        )
         base_url = os.getenv("LLM_BASE_URL", "https://openrouter.ai/api/v1")
 
         if not api_key or not model:
@@ -30,6 +38,7 @@ class LLMClient:
                 {"role": "user", "content": user_prompt},
             ],
             "temperature": temperature,
+            "reasoning": {"enabled": False},
             "max_tokens": int(os.getenv("LLM_MAX_TOKENS", "3000")),
         }
 
@@ -49,7 +58,9 @@ class LLMClient:
         except HTTPError as exc:
             raise RuntimeError(f"Ошибка API LLM: HTTP {exc.code}") from exc
         except (URLError, TimeoutError) as exc:
-            raise RuntimeError("Модель недоступна или превышено время ожидания.") from exc
+            raise RuntimeError(
+                "Модель недоступна или превышено время ожидания."
+            ) from exc
 
         try:
             choice = result["choices"][0]

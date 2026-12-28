@@ -3,7 +3,6 @@ import json
 from .bookmemory_data import allowed_sources
 from .llm_client import llm
 
-
 REFUSAL = "В прочитанной части книги недостаточно информации для ответа."
 NO_READ = "Пока нет прочитанных глав"
 
@@ -20,6 +19,12 @@ GUARD_PROMPT = """
 Не добавляй новых фактов и не заменяй удалённый факт намёком.
 Сохрани только безопасные утверждения исходного ответа.
 
+Поле sources содержит исходные фрагменты произведения.
+Сравнивай утверждения с ними по смыслу, а не по буквальному совпадению слов.
+Перефразирование подтверждённого факта допустимо.
+Если часть утверждений подтверждена, обязательно сохрани их.
+Не отклоняй весь ответ из-за одного неподтверждённого утверждения.
+
 Верни один JSON-объект:
 {"is_safe": true, "unsupported_facts": [], "corrected_answer": "текст"}
 is_safe относится к исходному ответу. Если хотя бы один факт
@@ -33,7 +38,7 @@ is_safe относится к исходному ответу. Если хотя
 def verify_answer(answer: str, sources: list[dict]) -> dict:
     # Проверяющая модель получает только разрешённые первичные источники.
     payload = json.dumps(
-        {"answer": answer, "sources": sources}, ensure_ascii=False
+        {"sources": sources, "answer": answer}, ensure_ascii=False
     )
     verdict = llm.generate_json(GUARD_PROMPT, payload)
 
@@ -87,7 +92,9 @@ def check_spoilers(
         if not valid_sources or not answer.strip():
             return {
                 "is_safe": False,
-                "unsupported_facts": ["Нет достаточных разрешённых источников."],
+                "unsupported_facts": [
+                    "Нет достаточных разрешённых источников."
+                ],
                 "corrected_answer": REFUSAL,
                 "sources": [],
             }
