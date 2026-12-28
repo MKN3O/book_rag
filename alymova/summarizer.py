@@ -118,7 +118,9 @@ def request_summary(
 
 def parse_summary(
     chapter: dict,
-    raw_answer: str
+    raw_answer: str,
+    min_events: int = 1,
+    max_events: int = 5
 ) -> dict:
     """
     Обрабатывает ответ языковой модели,
@@ -150,8 +152,10 @@ def parse_summary(
 
     events = data.get("events")
 
-    if not isinstance(events, list) or not 1 <= len(events) <= 5:
-        raise ValueError("Ожидалось от 1 до 5 событий.")
+    if not isinstance(events, list) or not min_events <= len(events) <= max_events:
+        raise ValueError(
+            f"Ожидалось от {min_events} до {max_events} событий."
+        )
 
     # Получаем абзацы исходной главы
     paragraphs = get_paragraphs(chapter)
