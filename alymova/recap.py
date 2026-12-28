@@ -78,11 +78,15 @@ def select_recap_chapters(
 def get_recap(
     book_id: str,
     current_chapter: int,
-    last_n_chapters: int = 3
+    last_n_chapters: int = 3,
+    *,
+    version: str = "v2"
 ) -> dict:
     """
     Формирует краткий пересказ последних N прочитанных
     глав на основе предварительно сохранённых данных.
+
+    По умолчанию используется версия LLM V2.
     """
 
     start = perf_counter()
@@ -104,6 +108,12 @@ def get_recap(
         if book_id not in TOTAL_CHAPTERS:
             raise ValueError("Неизвестная книга.")
 
+        # Проверяем версию суммаризации
+        if version not in ("v1", "v2"):
+            raise ValueError(
+                f"Неизвестная версия пересказа: {version}"
+            )
+
         # Определяем номера доступных глав
         chapter_ids = select_chapter_ids(
             current_chapter=current_chapter,
@@ -117,7 +127,11 @@ def get_recap(
         for number in chapter_ids:
 
             # Формируем путь к сохранённому пересказу
-            path = summary_path(book_id, number)
+            path = summary_path(
+                book_id,
+                number,
+                version=version
+            )
 
             # Проверяем наличие файла
             if not path.is_file():
