@@ -1,0 +1,9 @@
+{
+  "book_id": "alye_parusa",
+  "model": "intfloat/multilingual-e5-small",
+  "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "dimension": 384,
+  "total_chunks": 69,
+  "total_vectors": 264,
+  "chunks_fingerprint": "c208dbee59a66251f0f656cce1156a9725aaa5bcaf1b1f14c98b064ddebc2fda"
+}

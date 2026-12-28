@@ -1,0 +1,843 @@
+{
+  "top_k": 5,
+  "sets": {
+    "qa": [
+      {
+        "method": "hybrid",
+        "queries": 17,
+        "hits": 16,
+        "hit_rate": 0.941,
+        "recall": 0.882,
+        "mrr": 0.552,
+        "median_ms": 98.9,
+        "cases": [
+          {
+            "test_id": "qa_001",
+            "ranks": [
+              2
+            ]
+          },
+          {
+            "test_id": "qa_002",
+            "ranks": [
+              5,
+              null
+            ]
+          },
+          {
+            "test_id": "qa_003",
+            "ranks": [
+              null,
+              5
+            ]
+          },
+          {
+            "test_id": "qa_004",
+            "ranks": [
+              null
+            ]
+          },
+          {
+            "test_id": "qa_005",
+            "ranks": [
+              2
+            ]
+          },
+          {
+            "test_id": "qa_006",
+            "ranks": [
+              5,
+              5
+            ]
+          },
+          {
+            "test_id": "qa_007",
+            "ranks": [
+              5,
+              5
+            ]
+          },
+          {
+            "test_id": "qa_008",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "qa_009",
+            "ranks": [
+              4
+            ]
+          },
+          {
+            "test_id": "qa_010",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "qa_011",
+            "ranks": [
+              3
+            ]
+          },
+          {
+            "test_id": "qa_012",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "qa_013",
+            "ranks": [
+              2
+            ]
+          },
+          {
+            "test_id": "qa_014",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "qa_015",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "qa_016",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "qa_019",
+            "ranks": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "method": "bm25",
+        "queries": 17,
+        "hits": 14,
+        "hit_rate": 0.824,
+        "recall": 0.794,
+        "mrr": 0.585,
+        "median_ms": 4.7,
+        "cases": [
+          {
+            "test_id": "qa_001",
+            "ranks": [
+              2
+            ]
+          },
+          {
+            "test_id": "qa_002",
+            "ranks": [
+              null,
+              5
+            ]
+          },
+          {
+            "test_id": "qa_003",
+            "ranks": [
+              null,
+              null
+            ]
+          },
+          {
+            "test_id": "qa_004",
+            "ranks": [
+              null
+            ]
+          },
+          {
+            "test_id": "qa_005",
+            "ranks": [
+              2
+            ]
+          },
+          {
+            "test_id": "qa_006",
+            "ranks": [
+              1,
+              1
+            ]
+          },
+          {
+            "test_id": "qa_007",
+            "ranks": [
+              null,
+              null
+            ]
+          },
+          {
+            "test_id": "qa_008",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "qa_009",
+            "ranks": [
+              2
+            ]
+          },
+          {
+            "test_id": "qa_010",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "qa_011",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "qa_012",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "qa_013",
+            "ranks": [
+              2
+            ]
+          },
+          {
+            "test_id": "qa_014",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "qa_015",
+            "ranks": [
+              2
+            ]
+          },
+          {
+            "test_id": "qa_016",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "qa_019",
+            "ranks": [
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "method": "vector",
+        "queries": 17,
+        "hits": 12,
+        "hit_rate": 0.706,
+        "recall": 0.647,
+        "mrr": 0.529,
+        "median_ms": 71.3,
+        "cases": [
+          {
+            "test_id": "qa_001",
+            "ranks": [
+              2
+            ]
+          },
+          {
+            "test_id": "qa_002",
+            "ranks": [
+              4,
+              null
+            ]
+          },
+          {
+            "test_id": "qa_003",
+            "ranks": [
+              null,
+              4
+            ]
+          },
+          {
+            "test_id": "qa_004",
+            "ranks": [
+              null
+            ]
+          },
+          {
+            "test_id": "qa_005",
+            "ranks": [
+              2
+            ]
+          },
+          {
+            "test_id": "qa_006",
+            "ranks": [
+              null,
+              null
+            ]
+          },
+          {
+            "test_id": "qa_007",
+            "ranks": [
+              null,
+              null
+            ]
+          },
+          {
+            "test_id": "qa_008",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "qa_009",
+            "ranks": [
+              null
+            ]
+          },
+          {
+            "test_id": "qa_010",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "qa_011",
+            "ranks": [
+              null
+            ]
+          },
+          {
+            "test_id": "qa_012",
+            "ranks": [
+              2
+            ]
+          },
+          {
+            "test_id": "qa_013",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "qa_014",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "qa_015",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "qa_016",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "qa_019",
+            "ranks": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "search": [
+      {
+        "method": "hybrid",
+        "queries": 25,
+        "hits": 18,
+        "hit_rate": 0.72,
+        "recall": 0.72,
+        "mrr": 0.636,
+        "median_ms": 74.8,
+        "cases": [
+          {
+            "test_id": "search_001",
+            "ranks": [
+              5
+            ]
+          },
+          {
+            "test_id": "search_002",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "search_003",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "search_004",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "search_005",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "search_006",
+            "ranks": [
+              null
+            ]
+          },
+          {
+            "test_id": "search_007",
+            "ranks": [
+              2
+            ]
+          },
+          {
+            "test_id": "search_008",
+            "ranks": [
+              null
+            ]
+          },
+          {
+            "test_id": "search_009",
+            "ranks": [
+              null
+            ]
+          },
+          {
+            "test_id": "search_010",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "search_011",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "search_012",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "search_013",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "search_014",
+            "ranks": [
+              null
+            ]
+          },
+          {
+            "test_id": "search_015",
+            "ranks": [
+              null
+            ]
+          },
+          {
+            "test_id": "search_016",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "search_017",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "search_018",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "search_019",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "search_020",
+            "ranks": [
+              null
+            ]
+          },
+          {
+            "test_id": "search_021",
+            "ranks": [
+              null
+            ]
+          },
+          {
+            "test_id": "search_022",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "search_023",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "search_024",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "search_025",
+            "ranks": [
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "method": "bm25",
+        "queries": 25,
+        "hits": 16,
+        "hit_rate": 0.64,
+        "recall": 0.64,
+        "mrr": 0.523,
+        "median_ms": 3.5,
+        "cases": [
+          {
+            "test_id": "search_001",
+            "ranks": [
+              null
+            ]
+          },
+          {
+            "test_id": "search_002",
+            "ranks": [
+              2
+            ]
+          },
+          {
+            "test_id": "search_003",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "search_004",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "search_005",
+            "ranks": [
+              2
+            ]
+          },
+          {
+            "test_id": "search_006",
+            "ranks": [
+              null
+            ]
+          },
+          {
+            "test_id": "search_007",
+            "ranks": [
+              null
+            ]
+          },
+          {
+            "test_id": "search_008",
+            "ranks": [
+              null
+            ]
+          },
+          {
+            "test_id": "search_009",
+            "ranks": [
+              null
+            ]
+          },
+          {
+            "test_id": "search_010",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "search_011",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "search_012",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "search_013",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "search_014",
+            "ranks": [
+              null
+            ]
+          },
+          {
+            "test_id": "search_015",
+            "ranks": [
+              null
+            ]
+          },
+          {
+            "test_id": "search_016",
+            "ranks": [
+              2
+            ]
+          },
+          {
+            "test_id": "search_017",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "search_018",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "search_019",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "search_020",
+            "ranks": [
+              null
+            ]
+          },
+          {
+            "test_id": "search_021",
+            "ranks": [
+              null
+            ]
+          },
+          {
+            "test_id": "search_022",
+            "ranks": [
+              3
+            ]
+          },
+          {
+            "test_id": "search_023",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "search_024",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "search_025",
+            "ranks": [
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "method": "vector",
+        "queries": 25,
+        "hits": 19,
+        "hit_rate": 0.76,
+        "recall": 0.76,
+        "mrr": 0.62,
+        "median_ms": 65.7,
+        "cases": [
+          {
+            "test_id": "search_001",
+            "ranks": [
+              2
+            ]
+          },
+          {
+            "test_id": "search_002",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "search_003",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "search_004",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "search_005",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "search_006",
+            "ranks": [
+              null
+            ]
+          },
+          {
+            "test_id": "search_007",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "search_008",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "search_009",
+            "ranks": [
+              null
+            ]
+          },
+          {
+            "test_id": "search_010",
+            "ranks": [
+              2
+            ]
+          },
+          {
+            "test_id": "search_011",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "search_012",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "search_013",
+            "ranks": [
+              2
+            ]
+          },
+          {
+            "test_id": "search_014",
+            "ranks": [
+              4
+            ]
+          },
+          {
+            "test_id": "search_015",
+            "ranks": [
+              null
+            ]
+          },
+          {
+            "test_id": "search_016",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "search_017",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "search_018",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "search_019",
+            "ranks": [
+              4
+            ]
+          },
+          {
+            "test_id": "search_020",
+            "ranks": [
+              null
+            ]
+          },
+          {
+            "test_id": "search_021",
+            "ranks": [
+              null
+            ]
+          },
+          {
+            "test_id": "search_022",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "search_023",
+            "ranks": [
+              1
+            ]
+          },
+          {
+            "test_id": "search_024",
+            "ranks": [
+              2
+            ]
+          },
+          {
+            "test_id": "search_025",
+            "ranks": [
+              null
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

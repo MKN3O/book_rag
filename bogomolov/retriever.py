@@ -1,19 +1,22 @@
-"""Локальный поиск по прочитанным главам BookMemory (BM25).
+"""Гибридный поиск по прочитанным главам BookMemory (BM25 + FAISS).
 
 Запуск из корня проекта без аргументов проверяет обе книги.
     python -m bogomolov.retriever
     python -m bogomolov.retriever dubrovsky 8 "Кто такой Дефорж?" -k 3
+    python -m bogomolov.retriever dubrovsky 8 "Кто такой Дефорж?" --method bm25
 
 В participant_2.ipynb укажите RETRIEVER_MODULE = "bogomolov.retriever".
-Для поиска нужны только стандартная библиотека Python и файлы проекта.
+Для BM25 нужна только стандартная библиотека. Векторный поиск описан в
+vector_index.py. Если он недоступен, гибридный режим предупреждает об этом
+и использует BM25.
 """
 
 import argparse
 import math
 import re
 import sys
+import warnings
 from collections import Counter
-from collections.abc import Iterator
 from functools import lru_cache
 from pathlib import Path
 
@@ -21,15 +24,24 @@ from pathlib import Path
 if __name__ == "__main__" and not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from bogomolov import vector_index
+from bogomolov.chunking import make_chunks
 from tulebaev.bookmemory_data import allowed_sources, load_book, validate_progress
 
 
 # Параметры BM25. Чем больше B, тем сильнее учитывается длина фрагмента.
 K1 = 1.5
 B = 0.75
-MAX_CHARS = 2100
 # При близких оценках отдаём предпочтение фрагментам из разных глав.
 CHAPTER_BONUS = 1.15
+
+# Доля фрагментов, выше которой слово считается слишком частым.
+MAX_DF = 0.5
+
+METHODS = ("hybrid", "bm25", "vector")
+# Слияние рангов RRF. Оценки BM25 и косинусная близость несопоставимы напрямую.
+RRF_K = 60
+CANDIDATES = 50
 
 # Служебные слова и общая часть вопросов о персонажах.
 STOP_WORDS = set("""
@@ -44,45 +56,72 @@ STOP_WORDS = set("""
 # Упрощённое приведение падежных форм к общей основе.
 ENDING = re.compile(
     r"^([а-я]{3,}?)(?:ого|его|ому|ему|ыми|ими|ами|ями|ий|ый|ой|ая|яя|ое|ее|"
-    r"ую|юю|ые|ие|ых|их|ым|им|ом|ем|ам|ям|ах|ях|ей|а|я|у|ю|ы|и|е|о|ь|й)$"
+    r"ую|юю|ые|ие|ых|их|ым|им|ом|ем|ам|ям|ах|ях|ей|ью|а|я|у|ю|ы|и|е|о|ь|й)$"
 )
+
+
+def _stem(word: str) -> str:
+    stem = ENDING.sub(r"\1", re.sub(r"(?<=[а-я]{3})(?:ся|сь)$", "", word))
+    # Родительный падеж множественного числа. Парусов и паруса дают парус.
+    stem = re.sub(r"(?<=[а-я]{3})(?:ов|ев)$", "", stem)
+    # Беглая гласная. Отец и отца дают отц.
+    return re.sub(r"(?<=[а-я])ец$", "ц", stem) if len(stem) >= 4 else stem
 
 
 def _terms(text: str) -> list[str]:
     """Нормализация применяется только при поиске. Цитаты остаются исходными."""
     words = re.findall(r"[а-яa-z0-9]+", text.lower().replace("ё", "е"))
-    return [
-        ENDING.sub(r"\1", word)
-        for word in words
-        if len(word) >= 3 and word not in STOP_WORDS
-    ]
+    return [_stem(word) for word in words if len(word) >= 3 and word not in STOP_WORDS]
 
 
-def _chunks(text: str) -> Iterator[str]:
-    """Делит главу на непрерывные фрагменты, сохраняя диалоги и пунктуацию."""
-    start = 0
-    while start < len(text):
-        end = min(start + MAX_CHARS, len(text))
-        if end < len(text):
-            # Ищем конец предложения или абзаца во второй половине окна.
-            window = text[start:end]
-            cuts = [m.end() for m in re.finditer(r'[.!?…][»”"]?(?=\s)|\n', window)]
-            cut = cuts[-1] if cuts else 0
-            if cut < MAX_CHARS // 2:
-                cut = window.rfind(" ")
-            if cut > 0:
-                end = start + cut
-
-        passage = text[start:end].strip()
-        if passage:
-            yield passage
-        start = end
+@lru_cache(maxsize=4096)
+def _counts(text: str) -> Counter:
+    """Повторно используем только счётчики слов отдельного чанка."""
+    return Counter(_terms(text))
 
 
-@lru_cache(maxsize=64)
-def _index_chapter(text: str) -> tuple[tuple[str, Counter], ...]:
-    """Повторно используем только текст и счётчики слов отдельной главы."""
-    return tuple((part, Counter(_terms(part))) for part in _chunks(text))
+def _bm25(chunks: list[dict], terms: list[str]) -> list[int]:
+    """Номера чанков по убыванию BM25. Статистики считаются только по chunks."""
+    counts = [_counts(chunk["text"]) for chunk in chunks]
+    size = len(chunks)
+    avg_len = sum(sum(c.values()) for c in counts) / size
+    if not avg_len:
+        return []
+
+    # Чем реже слово встречается в доступных фрагментах, тем выше его вес.
+    df = {t: sum(t in c for c in counts) for t in terms}
+    # Слова из большинства фрагментов почти не помогают выбрать нужный.
+    # Если других слов в запросе нет, используем весь запрос.
+    terms = [t for t in terms if 0 < df[t] <= size * MAX_DF] or terms
+    idf = {t: math.log1p((size - df[t] + 0.5) / (df[t] + 0.5)) for t in terms}
+
+    scores = {}
+    for i, c in enumerate(counts):
+        norm = K1 * (1 - B + B * sum(c.values()) / avg_len)
+        score = sum(idf[t] * c[t] * (K1 + 1) / (c[t] + norm) for t in terms if t in c)
+        if score > 0:
+            scores[i] = score
+
+    # При равных оценках сохраняем порядок фрагментов в книге.
+    ranked = sorted(scores, key=scores.get, reverse=True)
+    # Небольшой бонус лучшему фрагменту каждой главы. Так одна сцена
+    # с повторами имени реже вытесняет всю остальную историю персонажа.
+    seen = set()
+    for i in ranked:
+        chapter_id = chunks[i]["chapter_id"]
+        if chapter_id not in seen:
+            scores[i] *= CHAPTER_BONUS
+            seen.add(chapter_id)
+    return sorted(ranked, key=scores.get, reverse=True)
+
+
+def _fuse(rankings: list[list[int]]) -> list[int]:
+    """Reciprocal Rank Fusion. Выше те чанки, которые высоко в обоих списках."""
+    scores = Counter()
+    for ranking in rankings:
+        for rank, i in enumerate(ranking, 1):
+            scores[i] += 1 / (RRF_K + rank)
+    return sorted(scores, key=lambda i: (-scores[i], i))
 
 
 def retrieve(
@@ -90,77 +129,50 @@ def retrieve(
     query: str,
     current_chapter: int,
     top_k: int = 5,
+    method: str = "hybrid",
 ) -> list[dict]:
     """Возвращает до top_k цитат из глав 1..current_chapter включительно.
 
     Каждый источник содержит book_id, chapter_id, chunk_id (с 1 внутри
-    главы) и text. Если совпадений нет или прогресс равен нулю, возвращает [].
+    главы) и text. При нулевом прогрессе возвращает []. Методы bm25 и hybrid
+    также возвращают [], если ни одно слово запроса не встретилось в
+    прочитанных главах. Векторный поиск нашёл бы ближайший фрагмент всегда,
+    даже для персонажа, который ещё не появился.
     """
     if not isinstance(query, str) or not query.strip():
         raise ValueError("Укажите непустой текст запроса.")
     if type(top_k) is not int or top_k < 1:
         raise ValueError("top_k должен быть положительным целым числом.")
+    if method not in METHODS:
+        raise ValueError(f"Метод поиска должен быть одним из {', '.join(METHODS)}.")
 
     book = load_book(book_id)
     validate_progress(book, current_chapter)
-    terms = list(dict.fromkeys(_terms(query)))
-    if not current_chapter or not terms:
+    chunks = make_chunks(book)
+    # Ограничиваем поиск до вычисления любых статистик и рангов.
+    # Чанки идут в порядке чтения, прочитанные главы образуют начало списка.
+    read = [c for c in chunks if c["chapter_id"] <= current_chapter]
+    if not read:
         return []
 
-    # Ограничиваем поиск до вычисления любых статистик корпуса.
-    # Даже после поиска по всей книге будущие главы не влияют на ранги.
-    documents = []
-    for chapter in book["chapters"][:current_chapter]:
-        for number, (text, counts) in enumerate(_index_chapter(chapter["text"]), 1):
-            documents.append((chapter["chapter_id"], number, text, counts))
+    if method == "vector":
+        ranked = vector_index.search(book_id, query, chunks, len(read), top_k)
+    else:
+        terms = list(dict.fromkeys(_terms(query)))
+        ranked = _bm25(read, terms) if terms else []
+        if ranked and method == "hybrid":
+            try:
+                nearest = vector_index.search(
+                    book_id, query, chunks, len(read), max(CANDIDATES, top_k)
+                )
+                ranked = _fuse([ranked[:max(CANDIDATES, top_k)], nearest])
+            except vector_index.VectorSearchUnavailable as exc:
+                warnings.warn(f"Используется только BM25. {exc}", RuntimeWarning, stacklevel=2)
 
-    size = len(documents)
-    if not size:
-        return []
-    avg_len = sum(sum(counts.values()) for _, _, _, counts in documents) / size
-    if not avg_len:
-        return []
-
-    # Чем реже слово встречается в доступных фрагментах, тем выше его вес.
-    df = {
-        term: sum(term in counts for _, _, _, counts in documents)
-        for term in terms
-    }
-    # Если запрос содержит редкие слова, отбрасываем слишком частые.
-    # Если таких слов нет, используем весь запрос.
-    rare = [t for t in terms if 0 < df[t] <= size / 3]
-    if rare:
-        terms = rare
-    idf = {t: math.log1p((size - df[t] + 0.5) / (df[t] + 0.5)) for t in terms}
-
-    ranked = []
-    for chapter_id, chunk_id, text, counts in documents:
-        norm = K1 * (1 - B + B * sum(counts.values()) / avg_len)
-        score = sum(
-            idf[t] * counts[t] * (K1 + 1) / (counts[t] + norm)
-            for t in terms if t in counts
-        )
-        if score > 0:
-            source = {
-                "book_id": book_id,
-                "chapter_id": chapter_id,
-                "chunk_id": chunk_id,
-                "text": text,
-            }
-            ranked.append((score, source))
-
-    # При равных оценках сохраняем порядок фрагментов в книге.
-    ranked.sort(key=lambda pair: pair[0], reverse=True)
-    # Небольшой бонус лучшему фрагменту каждой главы. Так одна сцена
-    # с повторами имени реже вытесняет всю остальную историю персонажа.
-    seen = set()
-    for i, (score, source) in enumerate(ranked):
-        chapter_id = source["chapter_id"]
-        if chapter_id not in seen:
-            ranked[i] = (score * CHAPTER_BONUS, source)
-            seen.add(chapter_id)
-    ranked.sort(key=lambda pair: pair[0], reverse=True)
-    return [source for _, source in ranked[:top_k]]
+    return [
+        {key: read[i][key] for key in ("book_id", "chapter_id", "chunk_id", "text")}
+        for i in ranked[:top_k]
+    ]
 
 
 def self_check() -> None:
@@ -201,10 +213,11 @@ def main() -> None:
         self_check()
         return
 
+    parser.add_argument("--method", choices=METHODS, default="hybrid", help="Метод поиска")
     args = parser.parse_args()
     try:
-        sources = retrieve(args.book_id, args.query, args.current_chapter, args.top_k)
-    except (ValueError, OSError) as exc:
+        sources = retrieve(args.book_id, args.query, args.current_chapter, args.top_k, args.method)
+    except (ValueError, OSError, RuntimeError) as exc:
         parser.error(str(exc))
 
     if not sources:

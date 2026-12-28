@@ -1,0 +1,9 @@
+{
+  "book_id": "dubrovsky",
+  "model": "intfloat/multilingual-e5-small",
+  "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "dimension": 384,
+  "total_chunks": 79,
+  "total_vectors": 271,
+  "chunks_fingerprint": "a126ebf17c50cbf8be18f3bbd5cbd701f15a71cf0d61c475013945efa5e3c07b"
+}

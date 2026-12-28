@@ -1,0 +1,4 @@
+# Векторный поиск FAISS (дополнительно к requirements.txt)
+numpy>=1.26
+faiss-cpu>=1.12,<2
+sentence-transformers>=5,<7

@@ -280,7 +280,7 @@ def main():
         print(json.dumps(report, ensure_ascii=False, indent=2))
         return
     search = report["search"]
-    print(f"BM25 • Hit@{search['top_k']}   {search['hits']}/{search['queries']} запросов")
+    print(f"Гибридный поиск • Hit@{search['top_k']}   {search['hits']}/{search['queries']} запросов")
     print(f"Найдено пар «запрос — глава»   {search['matched']}/{search['total']}")
     for row in report["modes"]:
         print(f"\n{row['mode']}  ·  сценарии — {row['cases']}  ·  {row['status']}")
