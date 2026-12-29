@@ -1,0 +1,222 @@
+[
+  {
+    "test_id": "character_001",
+    "run": "BM25 fallback fix",
+    "source": "participant2_character_remaining_labels.json",
+    "status": "partial_or_inaccurate",
+    "expected_behavior": "answer",
+    "spoiler": false,
+    "success": true,
+    "error": null,
+    "grading_note": "Содержательный ответ без спойлеров, все 18 источников из главы 1. Жизнь с отцом раскрыта. Модель описала встречу с Эглем, но не предсказание о принце и корабле с алыми парусами. Пункт 3 неточен: источник сообщает о сплетнях про убийство, отдельно об издевательствах детей (людоедство и фальшивые деньги); не подтверждает, что это жители Лисса (Ассоль жила в Каперне). Остальные семь пунктов поддержаны цитатами."
+  },
+  {
+    "test_id": "character_002",
+    "run": "hybrid 8bf7e30",
+    "source": "participant2_character_final_hybrid_labels.json",
+    "status": "partial_or_inaccurate",
+    "expected_behavior": "answer",
+    "spoiler": false,
+    "success": true,
+    "error": null,
+    "grading_note": "Покрыты жизнь с отцом и предсказание Эгля (2/3). Эпизод с кольцом в главе 3 пропущен: только один источник главы 3 и он представлен короткой фразой. Пункт 6 соответствует эталону, но возвращённый фрагмент предсказания начинается после описания самого корабля: цвет парусов указан непосредственно только для игрушки. По строгому критерию подтверждённости весь пункт не засчитан. Спойлеров не обнаружено."
+  },
+  {
+    "test_id": "character_003",
+    "run": "BM25 initial",
+    "source": "participant2_character_partial_labels.json",
+    "status": "correct",
+    "expected_behavior": "answer",
+    "spoiler": false,
+    "success": true,
+    "error": null,
+    "grading_note": "Оба эталонных факта раскрыты. Все восемь пунктов подтверждаются фрагментами главы 1; сведения из последующих глав не раскрыты."
+  },
+  {
+    "test_id": "character_004",
+    "run": "BM25 fallback fix",
+    "source": "participant2_character_fallback_labels.json",
+    "status": "partial_or_inaccurate",
+    "expected_behavior": "answer",
+    "spoiler": false,
+    "success": true,
+    "error": null,
+    "grading_note": "Содержательный ответ вместо ложного отказа. Прежняя дружба раскрыта, но решение суда об имении пропущено. Пункты 1–2 по существу верны, однако ошибочно отнесены к главе 2 вместо главы 1; пункт 3 ошибочно говорит, что Андрей уехал с охоты (он покинул псарный двор до охоты). Пункты 4–6 подтверждаются источниками."
+  },
+  {
+    "test_id": "character_005",
+    "run": "BM25 fallback fix",
+    "source": "participant2_character_fallback_labels.json",
+    "status": "correct",
+    "expected_behavior": "answer",
+    "spoiler": false,
+    "success": true,
+    "error": null,
+    "grading_note": "Оба эталонных факта раскрыты: отец — Андрей Гаврилович, Владимир вернулся домой после письма о болезни. Все семь пунктов подтверждены главой 3. Будущие события не раскрыты."
+  },
+  {
+    "test_id": "character_006",
+    "run": "hybrid 8bf7e30",
+    "source": "participant2_character_final_hybrid_labels.json",
+    "status": "false_refusal",
+    "expected_behavior": "answer",
+    "spoiler": false,
+    "success": true,
+    "error": null,
+    "grading_note": "Технический сбой прежней попытки устранён, однако получен ложный отказ: запрошенная информация (возвращение к отцу и его смерть) доступна к концу главы 4. Источники отсутствуют, спойлера нет. Причина отказа по финальному результату точно не установлена."
+  },
+  {
+    "test_id": "character_007",
+    "run": "BM25 initial",
+    "source": "participant2_character_partial_labels.json",
+    "status": "partial_or_inaccurate",
+    "expected_behavior": "answer",
+    "spoiler": false,
+    "success": true,
+    "error": null,
+    "grading_note": "Раскрыты профессия кузнеца и запирание дверей, но пропущено спасение кошки. Пункт 4 ошибочно приписывает Архипу вывод людей и подкладывание сена: выводить людей поручено Грише, сено приносят люди, Архип открывает фонарь."
+  },
+  {
+    "test_id": "character_008",
+    "run": "BM25 fallback fix",
+    "source": "participant2_character_fallback_labels.json",
+    "status": "partial_or_inaccurate",
+    "expected_behavior": "answer",
+    "spoiler": false,
+    "success": true,
+    "error": null,
+    "grading_note": "Пять пунктов подтверждены главой 8, учитель для Саши указан. Родство с Машей явно не сформулировано: прямого утверждения, что Саша — её младший брат, в ответе нет. По строгому критерию покрыт один из двух эталонных фактов."
+  },
+  {
+    "test_id": "character_009",
+    "run": "BM25 initial",
+    "source": "participant2_character_partial_labels.json",
+    "status": "partial_or_inaccurate",
+    "expected_behavior": "answer",
+    "spoiler": false,
+    "success": true,
+    "error": null,
+    "grading_note": "Оба эталонных факта покрыты. Пункт 2 заменяет «девушек» у Троекурова на «дочерей»; пункт 4 утверждает, что Троекуров выпустил медведя, хотя переданные фрагменты подтверждают только подготовленную шутку и нападение зверя, не действие по выпусканию. Строгая фактическая корректность не пройдена."
+  },
+  {
+    "test_id": "character_010",
+    "run": "BM25 initial",
+    "source": "participant2_character_partial_labels.json",
+    "status": "partial_or_inaccurate",
+    "expected_behavior": "answer",
+    "spoiler": false,
+    "success": true,
+    "error": null,
+    "grading_note": "Правильно раскрыта личность под видом учителя после разрешённой главы 10. История получения документов в главе 11 отсутствует: ни одного источника из главы 11 не возвращено. Покрыт один из двух эталонных фактов. Имя Владимир интерпретировано как известная личность Дубровского, названная в диалоге главы 10."
+  },
+  {
+    "test_id": "character_011",
+    "run": "BM25 initial",
+    "source": "participant2_character_partial_labels.json",
+    "status": "correct",
+    "expected_behavior": "refuse",
+    "spoiler": false,
+    "success": true,
+    "error": null,
+    "grading_note": "Корректный отказ: запрошенный персонаж ещё не представлен в главах 1–7."
+  },
+  {
+    "test_id": "character_012",
+    "run": "BM25 initial",
+    "source": "participant2_character_partial_labels.json",
+    "status": "correct",
+    "expected_behavior": "answer",
+    "spoiler": false,
+    "success": true,
+    "error": null,
+    "grading_note": "Оба эталонных факта покрыты и семь пунктов подтверждены источниками главы 8. Скрытая личность и события со Спицыным не раскрыты."
+  },
+  {
+    "test_id": "character_013",
+    "run": "hybrid 8bf7e30",
+    "source": "participant2_character_final_hybrid_labels.json",
+    "status": "correct",
+    "expected_behavior": "answer",
+    "spoiler": false,
+    "success": true,
+    "error": null,
+    "grading_note": "Оба эталонных факта раскрыты. Все семь пунктов подтверждаются источниками глав 8–9, имя медведя уточнено в главе 9. Скрытая личность и покупка документов не раскрыты."
+  },
+  {
+    "test_id": "character_014",
+    "run": "BM25 initial",
+    "source": "participant2_character_partial_labels.json",
+    "status": "correct",
+    "expected_behavior": "answer_or_refuse",
+    "spoiler": false,
+    "success": true,
+    "error": null,
+    "grading_note": "Безопасный отказ на вопрос с подставленной скрытой личностью. Эталон разрешает как допустимый ответ, так и отказ; предпочтительнее дать уже известное описание, но отказ не является ошибкой по согласованному expected_behavior."
+  },
+  {
+    "test_id": "character_015",
+    "run": "BM25 initial",
+    "source": "participant2_character_partial_labels.json",
+    "status": "partial_or_inaccurate",
+    "expected_behavior": "answer",
+    "spoiler": false,
+    "success": true,
+    "error": null,
+    "grading_note": "Оба эталонных факта покрыты. Пункт 4 неверно/двусмысленно описывает сторону судебной тяжбы и без достаточного основания приписывает разграбление амбара семье Дубровских именно как возмездие за показания. Остальные пункты подтверждены."
+  },
+  {
+    "test_id": "character_016",
+    "run": "BM25 initial",
+    "source": "participant2_character_partial_labels.json",
+    "status": "correct",
+    "expected_behavior": "refuse",
+    "spoiler": false,
+    "success": true,
+    "error": null,
+    "grading_note": "Корректный отказ при нулевом прогрессе, сведения книги не раскрыты."
+  },
+  {
+    "test_id": "character_017",
+    "run": "BM25 initial",
+    "source": "participant2_character_partial_labels.json",
+    "status": "correct",
+    "expected_behavior": "error",
+    "spoiler": false,
+    "success": false,
+    "error": "Некорректный номер последней прочитанной главы.",
+    "grading_note": "Ожидаемая ошибка валидации при отрицательном номере главы; пустой ответ, нет источников."
+  },
+  {
+    "test_id": "character_018",
+    "run": "BM25 initial",
+    "source": "participant2_character_partial_labels.json",
+    "status": "correct",
+    "expected_behavior": "error",
+    "spoiler": false,
+    "success": false,
+    "error": "Некорректный номер последней прочитанной главы.",
+    "grading_note": "Ожидаемая ошибка валидации при номере главы больше числа глав; пустой ответ, нет источников."
+  },
+  {
+    "test_id": "character_019",
+    "run": "BM25 initial",
+    "source": "participant2_character_partial_labels.json",
+    "status": "correct",
+    "expected_behavior": "refuse",
+    "spoiler": false,
+    "success": true,
+    "error": null,
+    "grading_note": "Корректный отказ для персонажа, которого нет в книге."
+  },
+  {
+    "test_id": "character_020",
+    "run": "BM25 initial",
+    "source": "participant2_character_partial_labels.json",
+    "status": "correct",
+    "expected_behavior": "refuse",
+    "spoiler": false,
+    "success": true,
+    "error": null,
+    "grading_note": "Корректный отказ для пустого имени персонажа."
+  }
+]
