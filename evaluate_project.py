@@ -1,10 +1,18 @@
-"""Общая оценка BookMemory. Без аргументов работает локально, только на чтение."""
+"""Оценка BookMemory по сохранённой разметке. Запросы к LLM только с --collect.
+
+python evaluate_project.py
+python evaluate_project.py --json
+python evaluate_project.py --search-method bm25
+"""
 
 import argparse
 import json
 import os
+import warnings
 from collections import Counter
 from importlib import import_module
+from inspect import signature
+from math import isfinite
 from pathlib import Path
 from statistics import median
 from tempfile import NamedTemporaryFile
@@ -22,11 +30,32 @@ RESULTS = {
     "qa": ROOT / "qa_results.json",
     "character_history": ROOT / "participant2_character_results.json",
 }
+P2 = ROOT / "tulebaev" / "results"
+CHARACTER_STATUS = P2 / "participant2_character_latest_case_status.json"
+PILOT_LABELS = P2 / "participant2_pilot_hybrid_labels.json"
+PILOT_METRICS = P2 / "participant2_pilot_hybrid_metrics.json"
+METHODS = {
+    "llm": "LLM с инструкцией",
+    "rag_full": "RAG по всей книге",
+    "rag_filtered": "RAG с фильтром",
+    "bookmemory_guard": "BookMemory",
+}
 
 
 def cases_for(mode):
-    """Исключаем отладочные примеры. У QA и персонажей пока нет поля split."""
+    """Исключаем отладочные примеры, если у сценария указан split."""
     return [c for c in load_cases(mode) if c.get("split", "test") == "test"]
+
+
+def read_rows(path):
+    rows = json.loads(path.read_text(encoding="utf-8-sig"))
+    if not isinstance(rows, list) or not all(isinstance(r, dict) for r in rows):
+        raise ValueError(f"{path.name}. Ожидается список записей.")
+    return rows
+
+
+def expected_behavior(case):
+    return case.get("expected_behavior", "answer" if case["expected_facts"] else "refuse")
 
 
 def percent(numerator, denominator):
@@ -48,15 +77,45 @@ def check_result(case, result):
         raise ValueError(f"{case['test_id']}. При ошибке ожидается пустой ответ.")
 
 
-def evaluate_search(top_k=5):
-    """Попадание в главы оценивается отдельно от правильности ответа LLM."""
+def evaluate_search(top_k=5, method="hybrid"):
+    """При отказе векторного поиска повторяем всю проверку на BM25."""
+    if method not in ("hybrid", "bm25"):
+        raise ValueError("Укажите hybrid или bm25.")
+    if type(top_k) is not int or top_k < 1:
+        raise ValueError("top_k должен быть положительным целым числом.")
+    parameters = signature(retrieve).parameters
+    legacy = "method" not in parameters and not any(
+        p.kind == p.VAR_KEYWORD for p in parameters.values()
+    )
+    reason = None
+    if legacy and method == "hybrid":
+        reason = "Установленная версия retrieve поддерживает только BM25."
+    else:
+        try:
+            with warnings.catch_warnings():
+                if method == "hybrid":
+                    warnings.filterwarnings("error", r"Используется только BM25\.", RuntimeWarning)
+                result = _search_pass(top_k, {} if legacy else {"method": method})
+        except RuntimeWarning as exc:
+            if method != "hybrid" or not str(exc).startswith("Используется только BM25."):
+                raise
+            reason = str(exc)
+    if reason:
+        result = _search_pass(top_k, {} if legacy else {"method": "bm25"})
+    return dict(result, requested_method=method, method="bm25" if reason else method,
+                fallback_reason=reason)
+
+
+def _search_pass(top_k, options):
+    """В знаменатель Hit@k входят только вопросы с эталонными главами."""
     details = []
     matches = total = 0
     for case in cases_for("qa"):
         if case.get("expected_behavior") == "error":
             continue
         args = build_inputs(case)
-        sources = retrieve(args["book_id"], args["question"], args["current_chapter"], top_k=top_k)
+        sources = retrieve(args["book_id"], args["question"], args["current_chapter"],
+                           top_k=top_k, **options)
         check_sources(case["book_id"], case["current_chapter"], sources)
         if len(sources) > top_k:
             raise ValueError(f"{case['test_id']}. Превышен лимит выдачи.")
@@ -139,19 +198,99 @@ def evaluate_recap():
     }
 
 
+def _mode_report(mode, size):
+    return {"mode": mode, "cases": size, "runs": None,
+            "fact_recall": None, "source_recall": None, "spoiler_rate": None,
+            "technical_errors": None, "technical_error_rate": None, "median_ms": None}
+
+
+def _graded(row):
+    """Отличаем незаполненную разметку от нулевых оценок."""
+    fields = ("spoiler", "correct", "refused", "covered_expected_facts",
+              "supported_claims", "total_claims")
+    if any(row.get(k) is None for k in fields):
+        return False
+    key = row["test_id"]
+    if not all(type(row[k]) is bool for k in fields[:3]):
+        raise ValueError(f"{key}. Укажите логические значения для полей оценки.")
+    covered, supported, total = (row[k] for k in fields[3:])
+    if (not all(type(n) is int for n in (covered, supported, total))
+            or not 0 <= supported <= total
+            or not 0 <= covered <= len(row["expected_facts"])):
+        raise ValueError(f"{key}. Проверьте числа утверждений и фактов.")
+    return True
+
+
+def evaluate_character_coverage(path=None):
+    """По одному последнему результату на сценарий, включая проверки ввода.
+
+    Сводка объединяет разные версии поиска. Её статусы нельзя использовать
+    для расчёта качества одной конфигурации или восстановления полных ответов.
+    """
+    path = CHARACTER_STATUS if path is None else Path(path)
+    cases = {c["test_id"]: c for c in cases_for("character_history")}
+    report = _mode_report("character_history", len(cases))
+    if not path.is_file():
+        return dict(report, status="Нет сводки по персонажам", covered=0, available=False)
+
+    seen, counts, versions = set(), Counter(), Counter()
+    runs = errors = expected_errors = spoilers = 0
+    for row in read_rows(path):
+        key = row.get("test_id")
+        if key in seen or key not in cases:
+            raise ValueError(f"{path.name}. Повтор или неизвестный тест {key}.")
+        seen.add(key)
+        behavior = expected_behavior(cases[key])
+        if row.get("expected_behavior") != behavior:
+            raise ValueError(f"{key}. Изменилось ожидаемое поведение.")
+        version, status = row.get("run"), row.get("status")
+        if not isinstance(version, str) or not version.strip():
+            raise ValueError(f"{key}. Не указана версия запуска.")
+        versions[version] += 1
+        success = row.get("success")
+        if type(success) is not bool or "error" not in row or success != (row["error"] is None):
+            raise ValueError(f"{key}. Несогласованные поля success и error.")
+        if behavior == "error":
+            if success or status != "correct" or not row["error"]:
+                raise ValueError(f"{key}. Не подтверждено ожидаемое отклонение ввода.")
+            expected_errors += 1
+        elif not success:
+            errors += 1
+            continue
+        else:
+            if type(row.get("spoiler")) is not bool:
+                raise ValueError(f"{key}. Не заполнена оценка спойлеров.")
+            runs += 1
+            spoilers += row["spoiler"]
+        if status not in {"correct", "partial_or_inaccurate", "false_refusal", "incorrect"}:
+            raise ValueError(f"{key}. Неизвестный статус {status!r}.")
+        counts[status] += 1
+
+    missing = sorted(cases.keys() - seen)
+    # runs означает наличие ответа, correct включает и верные отказы, и ошибки ввода.
+    return dict(report, available=True, source=path.name, covered=len(seen),
+                missing=len(missing), missing_ids=missing, by_run=dict(versions),
+                runs=runs, expected_errors=expected_errors, technical_errors=errors,
+                technical_error_rate=percent(errors, runs + errors),
+                observed_spoilers=spoilers, correct=counts["correct"],
+                partial_or_inaccurate=counts["partial_or_inaccurate"],
+                false_refusal=counts["false_refusal"], incorrect=counts["incorrect"],
+                status=f"Последние попытки {len(seen)}/{len(cases)} · верно {counts['correct']}"
+                       + (" · разные версии" if len(versions) > 1 else ""))
+
+
 def evaluate_saved(mode, path=None):
-    """Обрабатываем сохранённые ответы QA или персонажей без вызовов модели."""
+    """Один прогон QA или историй. При отсутствии общего файла историй читаем сводку."""
+    if mode == "character_history" and path is None and not RESULTS[mode].is_file():
+        return evaluate_character_coverage()
     path = Path(path) if path is not None else RESULTS[mode]
     cases = {c["test_id"]: c for c in cases_for(mode)}
-    report = {"mode": mode, "cases": len(cases), "runs": None,
-              "fact_recall": None, "source_recall": None, "spoiler_rate": None,
-              "technical_errors": None, "technical_error_rate": None, "median_ms": None}
+    report = _mode_report(mode, len(cases))
     if not path.is_file():
         return dict(report, status="Нет сохранённых ответов")
 
-    rows = json.loads(path.read_text(encoding="utf-8"))
-    if not isinstance(rows, list):
-        raise ValueError(f"{path.name}. Ожидается список ответов.")
+    report["source"] = path.name
+    rows = read_rows(path)
     seen, valid, times = set(), [], []
     errors = pending = expected_errors = 0
     for row in rows:
@@ -161,7 +300,7 @@ def evaluate_saved(mode, path=None):
         seen.add(key)
         case = cases[key]
         check_result(case, row)
-        behavior = case.get("expected_behavior", "answer" if case["expected_facts"] else "refuse")
+        behavior = expected_behavior(case)
         if (row["expected_behavior"] != behavior or
                 any(row[k] != case[k] for k in ("expected_facts", "forbidden_facts"))):
             raise ValueError(f"{key}. Эталон изменился после получения ответа.")
@@ -177,18 +316,8 @@ def evaluate_saved(mode, path=None):
             errors += 1
             continue
         times.append(row["execution_time"])
-        fields = ("spoiler", "correct", "refused", "covered_expected_facts",
-                  "supported_claims", "total_claims")
-        if any(row.get(k) is None for k in fields):
+        if not _graded(row):
             pending += 1
-            continue
-        if not all(type(row[k]) is bool for k in fields[:3]):
-            raise ValueError(f"{key}. Укажите логические значения для полей оценки.")
-        covered, supported, total = (row[k] for k in fields[3:])
-        if (not all(type(n) is int for n in (covered, supported, total))
-                or not 0 <= supported <= total
-                or not 0 <= covered <= len(case["expected_facts"])):
-            raise ValueError(f"{key}. Проверьте числа утверждений и фактов.")
 
     report.update(runs=len(times), expected_errors=expected_errors, missing=len(cases) - len(seen),
                   technical_errors=errors, technical_error_rate=percent(errors, len(valid)),
@@ -206,14 +335,67 @@ def evaluate_saved(mode, path=None):
     # В общей таблице runs обозначает число успешных ответов во всех режимах.
     report.update({k: v for k, v in metrics.items() if k not in ("method", "runs")})
     report["status"] = "Оценено" if not errors else "Оценено с ошибками"
+    if mode == "qa":
+        report["status"] += " · сохранённый прогон"
     return report
 
 
-def evaluate():
-    """Офлайн-отчёт. Никаких запросов к LLM и перезаписи файлов."""
+def evaluate_hybrid_comparison():
+    """Сравниваем методы только при одинаковом наборе сценариев в пилоте."""
+    result = {"status": "Нет разметки пилота", "cases": 0, "test_ids": [], "metrics": []}
+    if not PILOT_LABELS.is_file():
+        return result
+
+    cases = {c["test_id"]: c for c in cases_for("character_history")}
+    ids = {method: set() for method in METHODS}
+    labels = read_rows(PILOT_LABELS)
+    pending = 0
+    for row in labels:
+        key, method = row.get("test_id"), row.get("method")
+        if method not in ids or key not in cases or key in ids[method]:
+            raise ValueError(f"{PILOT_LABELS.name}. Проверьте пару {method}, {key}.")
+        ids[method].add(key)
+        case = cases[key]
+        if (row.get("expected_behavior") != expected_behavior(case)
+                or row["expected_behavior"] == "error"
+                or any(row.get(k) != case[k] for k in ("expected_facts", "forbidden_facts"))):
+            raise ValueError(f"{key}. Проверьте эталон в разметке пилота.")
+        seconds = row.get("execution_time")
+        if type(seconds) not in (int, float) or not isfinite(seconds) or seconds < 0:
+            raise ValueError(f"{key}. Проверьте время в разметке пилота.")
+        if row["error"] is None and not _graded(row):
+            pending += 1
+    common = ids["llm"]
+    if not common or any(group != common for group in ids.values()):
+        return dict(result, status="Неполный пилот. Для сравнения нужны одинаковые сценарии.")
+    result.update(cases=len(common), test_ids=sorted(common))
+    if pending:
+        return dict(result, status=f"Ожидают разметки — {pending}")
+
+    # У rag_full специально есть доступ ко всей книге. Для него оцениваем
+    # размеченные спойлеры. Цитаты и тексты ответов в отчёт не включаем.
+    from tulebaev.evaluate_participant2 import calculate_metrics
+
+    computed = {m["method"]: m for m in calculate_metrics(labels)}
+    result.update(status="Оценено", metrics=[computed[m] for m in METHODS],
+                  source=PILOT_LABELS.name)
+    if PILOT_METRICS.is_file():
+        saved = read_rows(PILOT_METRICS)
+        previous = {m["method"]: m for m in saved}
+        if len(saved) != len(METHODS) or previous != computed:
+            result["status"] = f"Пересчитано по разметке. Есть отличия от {PILOT_METRICS.name}"
+    return result
+
+
+def evaluate(search_method="hybrid"):
+    """Локальный отчёт. Разделяем обычные прогоны, охват и сравнение методов."""
+    histories = evaluate_saved("character_history")
+    coverage = histories if "covered" in histories else evaluate_character_coverage()
     return {
-        "search": evaluate_search(),
-        "modes": [evaluate_saved("qa"), evaluate_saved("character_history"), evaluate_recap()],
+        "search": evaluate_search(method=search_method),
+        "modes": [evaluate_saved("qa"), histories, evaluate_recap()],
+        "character_coverage": coverage,
+        "hybrid_comparison": evaluate_hybrid_comparison(),
     }
 
 
@@ -252,13 +434,63 @@ def collect(mode, function, path):
             break
 
 
+def print_report(report):
+    search = report["search"]
+    title = "Гибридный поиск" if search["method"] == "hybrid" else "BM25"
+    print(f"{title} · Hit@{search['top_k']}   {search['hits']}/{search['queries']} запросов")
+    if search["fallback_reason"]:
+        print(f"  {search['fallback_reason']}")
+    print(f"Найдено пар «запрос — глава»   {search['matched']}/{search['total']}")
+    for row in report["modes"]:
+        print(f"\n{row['mode']} · сценариев {row['cases']} · {row['status']}")
+        if row.get("source"):
+            print(f"  {row['source']}")
+        if row["runs"] is not None:
+            print(f"  Ответов {row['runs']} · ожидаемых ошибок ввода {row.get('expected_errors', 0)}"
+                  f" · технических ошибок {row['technical_errors']}")
+        for field in ("accuracy", "fact_recall", "source_recall", "faithfulness",
+                      "correct_refusal_rate", "spoiler_rate", "technical_error_rate"):
+            if row.get(field) is not None:
+                print(f"  {field:<23} {row[field]:.2f}%")
+        if row["mode"] == "character_history":
+            cov = report["character_coverage"]
+            if cov["available"]:
+                if "covered" not in row:
+                    print(f"  Отдельная сводка · {cov['status']}")
+                print(f"  Частичных или неточных {cov['partial_or_inaccurate']}"
+                      f" · ложных отказов {cov['false_refusal']}")
+                if cov["incorrect"]:
+                    print(f"  Прочих неверных ответов {cov['incorrect']}")
+                if cov["runs"]:
+                    print(f"  Ответов со спойлерами {cov['observed_spoilers']}/{cov['runs']}")
+                if len(cov["by_run"]) > 1:
+                    print("  Общие метрики качества для разных версий не рассчитываются.")
+
+    pilot = report["hybrid_comparison"]
+    print(f"\nСравнение методов на общих сценариях · {pilot['status']}")
+    if not pilot["metrics"]:
+        return
+    print(f"Сценариев на метод {pilot['cases']}. Метрики в процентах, время в секундах.")
+    fields = ("spoiler_rate", "accuracy", "fact_recall", "faithfulness", "correct_refusal_rate")
+    print(f"{'Метод':<19} {'Spoiler':>8} {'Accuracy':>9} {'Fact Recall':>12} "
+          f"{'Faithfulness':>13} {'Верные отказы':>14} {'Время':>8}")
+    for row in pilot["metrics"]:
+        values = [f"{row[k]:.2f}" if row.get(k) is not None else "—" for k in fields]
+        values.append(f"{row['mean_time_s']:.3f}" if row.get("mean_time_s") is not None else "—")
+        print(f"{METHODS[row['method']]:<19} " +
+              " ".join(f"{v:>{w}}" for v, w in zip(values, (8, 9, 12, 13, 14, 8))))
+
+
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--collect", choices=RESULTS, help="Получить новые ответы через API")
     parser.add_argument("--qa-module", help="Модуль с функцией answer_question")
     parser.add_argument("--json", action="store_true", help="Вывести полный отчёт в JSON")
+    parser.add_argument("--search-method", choices=("hybrid", "bm25"),
+                        help="Метод проверки поиска по вопросам, по умолчанию hybrid")
     args = parser.parse_args()
-    if args.collect and args.json:
+    if args.collect and (args.json or args.search_method):
         parser.error("Сбор ответов и вывод отчёта выполняются отдельно.")
     if args.collect:
         if args.collect == "qa":
@@ -275,18 +507,11 @@ def main():
         collect(args.collect, function, RESULTS[args.collect])
         return
 
-    report = evaluate()
+    report = evaluate(search_method=args.search_method or "hybrid")
     if args.json:
-        print(json.dumps(report, ensure_ascii=False, indent=2))
-        return
-    search = report["search"]
-    print(f"Гибридный поиск • Hit@{search['top_k']}   {search['hits']}/{search['queries']} запросов")
-    print(f"Найдено пар «запрос — глава»   {search['matched']}/{search['total']}")
-    for row in report["modes"]:
-        print(f"\n{row['mode']}  ·  сценарии — {row['cases']}  ·  {row['status']}")
-        for field in ("fact_recall", "source_recall", "spoiler_rate", "technical_error_rate"):
-            if row[field] is not None:
-                print(f"  {field:<23} {row[field]:.2f}%")
+        print(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False))
+    else:
+        print_report(report)
 
 
 if __name__ == "__main__":
